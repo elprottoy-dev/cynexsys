@@ -144,6 +144,45 @@ export const products = [
 
 export const projects = [
   {
+    "slug": "solarfield",
+    "title": "SolarField",
+    "category": "Web & Platforms",
+    "status": "Developed",
+    "summary": "Solar energy solutions website for Bangladesh, presenting residential and commercial solar packages and customer enquiries.",
+    "challenge": "Customers need clear information about solar system options and a convenient way to request quotations.",
+    "solution": "Designed a solar energy website around package discovery, customer enquiries and service information.",
+    "role": "Website design and development by Khaled Md Mehzabin Alam Prottoy.",
+    "outcomes": [
+      "Solar package presentation",
+      "Customer enquiry experience",
+      "Renewable energy service visibility"
+    ],
+    "stack": [
+      "Web App",
+      "Responsive Web Design"
+    ]
+  },
+  {
+    "slug": "snowtech",
+    "title": "Snowtech",
+    "category": "Web & Platforms",
+    "status": "In Progress",
+    "summary": "Air conditioning brand website and digital identity for the Bangladesh market.",
+    "challenge": "An emerging AC brand needs a distinctive digital presence and clear product information.",
+    "solution": "Designed a brand-focused website concept for air conditioning products and customer enquiries.",
+    "role": "Brand identity, website design and development by Khaled Md Mehzabin Alam Prottoy.",
+    "outcomes": [
+      "AC brand identity",
+      "Product presentation",
+      "Customer enquiry experience"
+    ],
+    "stack": [
+      "Web Design",
+      "Brand Identity",
+      "Responsive Web Design"
+    ]
+  },
+  {
     "slug": "clima",
     "title": "CliMa",
     "category": "Web & Platforms",
