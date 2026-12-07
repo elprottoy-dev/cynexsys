@@ -144,6 +144,26 @@ export const products = [
 
 export const projects = [
   {
+    "slug": "clima",
+    "title": "CliMa",
+    "category": "Web & Platforms",
+    "status": "Developed",
+    "summary": "Bilingual climate and women's health application developed by Khaled Md Mehzabin Alam Prottoy, funded by Cata Earth – Catalysing Transformative Change in Planetary Health Education.",
+    "challenge": "Women facing extreme heat need accessible, locally relevant climate and reproductive health information.",
+    "solution": "Designed a Bangla and English mobile health information experience combining heat outlooks, practical safety guidance and women's health awareness.",
+    "role": "Application creator and developer: Khaled Md Mehzabin Alam Prottoy.",
+    "outcomes": [
+      "Climate and heat-health awareness",
+      "Bilingual health information",
+      "Women's reproductive health support"
+    ],
+    "stack": [
+      "Android",
+      "Web App",
+      "Open-Meteo"
+    ]
+  },
+  {
     slug: "medicore-suite",
     title: "MediCore Suite",
     category: "Web & Platforms",
