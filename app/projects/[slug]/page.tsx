@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { Download, Smartphone } from "lucide-react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
 import { GlassCard, Pill } from "@/components/ui";
@@ -26,6 +29,21 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   return (
     <PageShell eyebrow="Case study" title={item.title} description={item.summary}>
+      {slug === "clima" && (
+        <GlassCard className="mb-6 p-6 md:p-8">
+          <div className="flex flex-wrap items-center gap-5">
+            <div className="rounded-2xl bg-emerald-400/10 p-4 text-emerald-300"><Smartphone size={36} aria-hidden="true" /></div>
+            <div className="flex-1">
+              <h2 className="text-xl font-semibold">CliMa for Android</h2>
+              <p className="mt-2 text-sm text-[color:var(--muted)]">Version 18 · APK · 3.1 MB</p>
+              <p className="mt-2 text-sm text-[color:var(--muted)]">Developed by Cynexsys IT and the Center for People and Environ (CPE).</p>
+            </div>
+            {existsSync(join(process.cwd(), "public", "downloads", "CliMa-v18-signed.apk")) ? (
+              <a href="/downloads/CliMa-v18-signed.apk" download className="inline-flex items-center gap-2 rounded-xl bg-emerald-300 px-5 py-3 font-semibold text-slate-950"><Download size={20} aria-hidden="true" /> Download APK</a>
+            ) : <span className="rounded-xl border border-emerald-300/25 px-5 py-3 text-sm text-emerald-200">APK download pending</span>}
+          </div>
+        </GlassCard>
+      )}
       <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
         <Reveal>
           <GlassCard className="p-8 md:p-10">
