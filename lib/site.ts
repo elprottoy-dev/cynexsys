@@ -3,7 +3,7 @@ export const site = {
   shortName: "Cynexsys",
   tagline: "Engineering the Intelligence Layer of Civilization",
   email: "cynexsysites@gmail.com",
-  url: "https://cynexsyscom.vercel.app",
+  url: "https://cynexsys.vercel.app",
   founder: "Khaled Md Mehzabin Alam Prottoy",
   addressLines: [
     "Queensland 4006",
