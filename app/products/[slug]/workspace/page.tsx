@@ -20,6 +20,7 @@ export default async function ProductWorkspace({ params }: { params: Promise<{ s
     <GlassCard className="p-5 md:p-8"><Workspace /></GlassCard>
     <nav className="mt-6 flex flex-wrap gap-5 text-cyan-400" aria-label="Product links">
       <Link href={`/products/${slug}`}>Product overview</Link>
+      {slug === "autoforge" && <Link href="/products/autoforge/quality-check">Field Data Quality Checks</Link>}
       {slug === "nexgrid" && <Link href="/products/nexgrid/indicator-report">Survey indicator reporting</Link>}
       <a href="https://github.com/elprottoy-dev/cynexsys/tree/main/cynexsys-platform">Source on GitHub</a>
     </nav>

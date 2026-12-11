@@ -27,6 +27,7 @@ export default function ProductsPage() {
               <div className="mt-5 flex flex-wrap gap-4">
                 <Link href={`/products/${item.slug}/workspace`} className="font-semibold text-cyan-300">Open workspace</Link>
                 <Link href={`/products/${item.slug}`} className="text-cyan-300">Open product page</Link>
+                {item.slug === "autoforge" && <Link href="/products/autoforge/quality-check" className="text-cyan-300">Field Data Quality Checks</Link>}
                 {item.slug === "nexgrid" && <Link href="/products/nexgrid/indicator-report" className="text-cyan-300">Survey indicator reporting</Link>}
               </div>
             </GlassCard>
