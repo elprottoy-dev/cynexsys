@@ -1,12 +1,13 @@
-import { projectDemos } from "@/lib/project-demos";
+import { ProductShowcase } from "@/components/product-showcase";
+import ProjectsShowcase from "./projects/projects-showcase";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Brain, Building2, Cloud, Globe, Radar, Rocket, Shield, Sparkles } from "lucide-react";
+import { ArrowRight, Brain, Building2, Cloud, Globe, Radar, Shield, Sparkles } from "lucide-react";
 import { Reveal, Float } from "@/components/animated";
 import { Container, CTAButtons, GlassCard, Pill, SectionHeading, StatCard } from "@/components/ui";
 import { NewsletterForm } from "@/components/newsletter-form";
-import { futureModules, investorMetrics, products, projects, servicePillars, site, stats } from "@/lib/site";
+import { futureModules, investorMetrics, projects, servicePillars, site, stats } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -38,6 +39,11 @@ export default function HomePage() {
               </Reveal>
               <Reveal delay={0.24}>
                 <CTAButtons />
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-cyan-300">
+                  <Link href="#products" className="hover:underline">Product previews</Link>
+                  <Link href="#projects" className="hover:underline">Project previews</Link>
+                  <Link href="/services" className="hover:underline">Services and pricing</Link>
+                </div>
               </Reveal>
               <div className="mt-12 grid gap-4 md:grid-cols-4">
                 {stats.map((item, index) => (
@@ -193,68 +199,29 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="border-y border-[color:var(--line)] py-16 md:py-24">
+      <section id="products" className="scroll-mt-28 border-y border-[color:var(--line)] py-16 md:py-24">
         <Container>
           <Reveal>
             <SectionHeading
               eyebrow="Products"
-              title="A service to product flywheel already visible in the brand."
-              text="These product concepts help present a future-ready identity while staying grounded in practical execution."
+              title="Explore our products"
+              text="Preview our interfaces and open a product page or workspace."
             />
           </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {products.map((item, index) => (
-              <Reveal key={item.slug} delay={index * 0.06}>
-                <GlassCard className="p-8">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <div className="text-sm uppercase tracking-[0.3em] text-cyan-300">{item.tag}</div>
-                      <h3 className="mt-3 text-3xl font-black tracking-[0.12em]">{item.name}</h3>
-                    </div>
-                    <Rocket className="h-6 w-6 text-cyan-300" />
-                  </div>
-                  <p className="mt-5 leading-8 text-[color:var(--muted)]">{item.summary}</p>
-                  <div className="mt-5">
-                    <Link href={`/products/${item.slug}`} className="inline-flex items-center gap-2 text-cyan-300">
-                      Open product page <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </GlassCard>
-              </Reveal>
-            ))}
-          </div>
+          <div className="mt-10"><ProductShowcase /></div>
         </Container>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section id="projects" className="scroll-mt-28 py-16 md:py-24">
         <Container>
           <Reveal>
             <SectionHeading
               eyebrow="Projects"
               title="Explore our work"
-              text="Open a case study, launch a demo, or browse the source code."
+              text="Browse project previews, read the details, or try an interactive demo."
             />
           </Reveal>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {projects.map((item, index) => (
-              <Reveal key={item.slug} delay={index * 0.05}>
-                <GlassCard className="p-7">
-                  <div className="text-xs uppercase tracking-[0.28em] text-cyan-300">{item.category}</div>
-                  <h3 className="mt-4 text-2xl font-black">{item.title}</h3>
-                  <p className="mt-4 leading-8 text-[color:var(--muted)]">{item.solution}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {item.stack.map((stack) => <Pill key={stack}>{stack}</Pill>)}
-                  </div>
-                  <div className="mt-5 flex flex-wrap gap-4">
-                    {projectDemos[item.slug] && <Link href={`/projects/${item.slug}/demo`} className="font-semibold text-cyan-300">Live demo</Link>}
-                    <Link href={`/projects/${item.slug}`} className="inline-flex items-center gap-2 text-cyan-300">
-                      View case study <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </GlassCard>
-              </Reveal>
-            ))}
-          </div>
+          <div className="mt-10"><ProjectsShowcase items={projects} /></div>
         </Container>
       </section>
 
