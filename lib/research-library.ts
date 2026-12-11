@@ -1,0 +1,103 @@
+export const researchLibrary = [
+  {
+    id: "publications",
+    title: "Publications",
+    description: "Journal articles co-authored by Cynexsys IT founder Khaled Md Mehzabin Alam Prottoy.",
+    entries: [
+      {
+        title: "Spatial and Temporal Variability of Atmospheric Methane Concentrations in Bangladesh",
+        source: "International Journal of Sustainable Rural Development · 2025",
+        summary: "The authors analyzed Sentinel-5P TROPOMI measurements from 2019 to 2021 and identified persistent and intensifying methane concentration hotspots in Dhaka Division. The maps describe atmospheric concentrations and can guide follow-up investigations into emission sources.",
+        url: "https://www.e-pallipublishers.com/index.php/ijsrd/article/view/4153",
+        label: "Read the journal article",
+        identifier: "DOI 10.54536/ijsrd.v2i1.4153",
+      },
+      {
+        title: "Multi-Hazard Vulnerability Assessment and its Impacts on Kishoreganj District",
+        source: "International Journal of Climate Science and Policy",
+        summary: "The study examines how flooding, erosion, and other hazards affect livelihoods in Itna and Mithamain. It highlights the importance of considering overlapping hazards and the different needs of communities exposed to them.",
+        url: "https://cpe-bd.org/2025/01/28/multi-hazard-vulnerability-assessment-and-its-impacts-on-kishoreganj-district/",
+        label: "Read the publisher’s article",
+        identifier: "DOI 10.71397/11202403",
+      },
+      {
+        title: "Tides of Change: Understanding Climate-Induced Migration in Bangladesh’s Coastal Regions",
+        source: "International Journal of Climate Science and Policy",
+        summary: "Researchers combined household surveys, group discussions, and key informant interviews in Barguna, Patuakhali, and Cox’s Bazar. The paper looks at how coastal hazards and socioeconomic conditions shape decisions about moving.",
+        url: "https://cpe-bd.org/wp-content/uploads/2025/03/Tides-of-Change-Understanding-ClimateInduced-Migration-in-Bangladeshs-Coastal-Regions_Issue_1.pdf",
+        label: "Read the paper (PDF)",
+        identifier: "DOI 10.71397/11202404",
+      },
+    ],
+  },
+  {
+    id: "reports",
+    title: "Reports and assessments",
+    description: "External research for climate adaptation, public health, waste management, and household indicators in Bangladesh.",
+    entries: [
+      {
+        title: "An Unsustainable Life: The Impact of Heat on Health and the Economy of Bangladesh",
+        source: "World Bank · 2025",
+        summary: "The report combines national temperature and humidity trends with a two-round household survey. It examines how heat affects health and people’s ability to work, useful context for heat-risk studies and adaptation planning.",
+        url: "https://www.worldbank.org/en/news/press-release/2025/09/16/bangladesh-faces-health-and-economic-risks-from-rising-temperature-world-bank",
+        label: "Open the World Bank release",
+      },
+      {
+        title: "Bangladesh Country Climate and Development Report",
+        source: "World Bank · 2022",
+        summary: "This country assessment connects climate risk with Bangladesh’s development priorities. It is a starting point for mapping adaptation options, institutional responsibilities, and investment needs.",
+        url: "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099510110202254063",
+        label: "Read the World Bank report",
+      },
+      {
+        title: "Climate Change 2022: Impacts, Adaptation and Vulnerability — Asia",
+        source: "IPCC Working Group II · 2022",
+        summary: "The Asia chapter places Bangladesh’s hazards and mobility risks in a regional context. It brings together research on exposure, vulnerability, and adaptation across cities, coastal areas, and other settings.",
+        url: "https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-10/",
+        label: "Read the IPCC chapter",
+      },
+      {
+        title: "Towards a Multisectoral Action Plan for Sustainable Plastic Management in Bangladesh",
+        source: "World Bank · 2021",
+        summary: "The action plan sets out measures for reducing plastic pollution across several sectors. It gives policy researchers a reference for comparing planned interventions with what households, retailers, and municipal services report in the field.",
+        url: "https://thedocs.worldbank.org/en/doc/42712a1018d536bb86c35018b9600c53-0310062021/towards-a-multisectoral-action-plan-for-sustainable-plastic-management-in-bangladesh",
+        label: "Read the action plan",
+      },
+      {
+        title: "Bangladesh Multiple Indicator Cluster Survey 2025",
+        source: "Bangladesh Bureau of Statistics and UNICEF",
+        summary: "This survey is a reference for household and child well-being indicators. Use the published definitions and geographic breakdowns to check whether an indicator is comparable with a local study.",
+        url: "https://www.unicef.org/bangladesh/en/reports/bangladesh-multiple-indicator-cluster-survey-2025-0",
+        label: "Open the UNICEF report",
+      },
+    ],
+  },
+  {
+    id: "data-and-methods",
+    title: "Datasets and methods",
+    description: "Primary documentation for satellite analysis, rainfall baselines, and field-data quality checks.",
+    entries: [
+      {
+        title: "Sentinel-5P TROPOMI methane",
+        source: "Copernicus · Google Earth Engine Data Catalog",
+        summary: "A satellite dataset for studying methane concentration patterns. Check valid coverage before aggregating results over a district or comparing observations from different dates.",
+        url: "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_CH4",
+        label: "Open the methane dataset",
+      },
+      {
+        title: "CHIRPS daily precipitation",
+        source: "Climate Hazards Center · Google Earth Engine Data Catalog",
+        summary: "Gridded rainfall estimates combining satellite information and rain-gauge data. The dataset supports historical rainfall comparisons, with resolution and local station coverage worth checking before small-area analysis.",
+        url: "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY",
+        label: "Open the rainfall dataset",
+      },
+      {
+        title: "Adding constraints in XLSForm",
+        source: "KoboToolbox documentation",
+        summary: "A guide to setting validation rules in survey forms. For example, a numeric constraint can flag an out-of-range entry before an enumerator submits the form.",
+        url: "https://support.kobotoolbox.org/constraints_xls.html",
+        label: "Read the validation guide",
+      },
+    ],
+  },
+];
