@@ -1,27 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import type { PortfolioProject } from "@/lib/site";
 import { demoRepository, projectDemos, projectWorkspaces } from "@/lib/project-demos";
 import { useMemo, useState } from "react";
 import { Reveal } from "@/components/animated";
 import { GlassCard, Pill } from "@/components/ui";
 
-type ProjectItem = {
-  slug: string;
-  title: string;
-  category: string;
-  status: string;
-  summary: string;
-  challenge: string;
-  solution: string;
-  role: string;
-  outcomes: string[];
-  stack: string[];
-};
-
 const filters = ["All", "AI & Data", "Web & Platforms", "IoT & Hardware", "Immersive & Blockchain"] as const;
 
-export default function ProjectsShowcase({ items }: { items: ProjectItem[] }) {
+export default function ProjectsShowcase({ items }: { items: PortfolioProject[] }) {
   const [active, setActive] = useState<(typeof filters)[number]>("All");
 
   const filtered = useMemo(() => {
@@ -67,6 +56,10 @@ export default function ProjectsShowcase({ items }: { items: ProjectItem[] }) {
                   {projectDemos[item.slug] ? "Demo available" : item.status}
                 </span>
               </div>
+
+              {item.artwork && (
+                <Image {...item.artwork} sizes="(min-width: 1280px) 360px, (min-width: 768px) 45vw, 90vw" className="mt-5 h-auto w-full rounded-xl" />
+              )}
 
               <p className="mt-5 flex-1 leading-8 text-[color:var(--muted)]">{item.summary}</p>
 

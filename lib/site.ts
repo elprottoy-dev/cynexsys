@@ -142,7 +142,42 @@ export const products = [
   },
 ];
 
-export const projects = [
+export type PortfolioProject = {
+  slug: string;
+  title: string;
+  category: string;
+  status: string;
+  summary: string;
+  challenge: string;
+  solution: string;
+  role: string;
+  outcomes: string[];
+  stack: string[];
+  artwork?: { src: string; alt: string; width: number; height: number };
+};
+
+export const projects: PortfolioProject[] = [
+  {
+    slug: "shikor-and-shoal",
+    title: "Shikor & Shoal",
+    category: "Web & Platforms",
+    status: "Brand identity complete",
+    summary: "A family-run nursery brand for succulents, cacti, garden plants, and aquatic plants.",
+    challenge: "Give terrestrial and aquatic plants a shared nursery identity that works in Bengali and English.",
+    solution: "The Bengali wordmark শিকড় ও শোল pairs white calligraphy and a pink ও with sage-green leaves and one continuous root system.",
+    role: "Brand identity designed by Cynexsys IT.",
+    outcomes: [
+      "Approved Bengali wordmark with a supporting English name",
+      "A shared identity for succulents, cacti, garden plants, and aquatic plants",
+    ],
+    stack: ["Brand Identity", "Bengali Typography"],
+    artwork: {
+      src: "/projects/shikor-and-shoal.webp",
+      alt: "শিকড় ও শোল in white Bengali lettering with a pink ও, leaves, and a continuous root system",
+      width: 2172,
+      height: 724,
+    },
+  },
   {
     "slug": "solarfield",
     "title": "SolarField",

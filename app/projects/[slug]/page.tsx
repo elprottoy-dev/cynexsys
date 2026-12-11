@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { demoRepository, projectDemos, projectWorkspaces } from "@/lib/project-demos";
 import { Download, Smartphone } from "lucide-react";
@@ -31,6 +32,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   return (
     <PageShell eyebrow="Case study" title={item.title} description={item.summary}>
+      {item.artwork && (
+        <Image {...item.artwork} sizes="(min-width: 1280px) 1150px, 90vw" className="mb-6 h-auto w-full rounded-2xl" />
+      )}
       {slug === "clima" && (
         <GlassCard className="mb-6 p-6 md:p-8">
           <div className="flex flex-wrap items-center gap-5">
