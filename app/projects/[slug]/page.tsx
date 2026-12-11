@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { demoRepository, projectDemos } from "@/lib/project-demos";
+import { demoRepository, projectDemos, projectWorkspaces } from "@/lib/project-demos";
 import { Download, Smartphone } from "lucide-react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
@@ -85,7 +85,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               ))}
             </div>
 
-            {slug === "spendox" && <Link className="mt-6 inline-block font-semibold text-cyan-300" href="/projects/spendox/workspace">Open expense tracker</Link>}
+            {projectWorkspaces[slug] && <Link className="mt-6 inline-block font-semibold text-cyan-300" href={`/projects/${slug}/workspace`}>{projectWorkspaces[slug]}</Link>}
             {demo && <div className="mt-6 grid gap-3 rounded-2xl border border-cyan-300/25 p-5">
               <p>{demo.scope}</p>
               <div className="flex flex-wrap gap-4 text-cyan-300">

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { demoRepository, projectDemos } from "@/lib/project-demos";
+import { demoRepository, projectDemos, projectWorkspaces } from "@/lib/project-demos";
 import { useMemo, useState } from "react";
 import { Reveal } from "@/components/animated";
 import { GlassCard, Pill } from "@/components/ui";
@@ -82,7 +82,7 @@ export default function ProjectsShowcase({ items }: { items: ProjectItem[] }) {
               </div>
 
               <div className="mt-6 flex flex-wrap gap-4">
-                {item.slug === "spendox" && <Link href="/projects/spendox/workspace" className="font-semibold text-cyan-300">Expense tracker</Link>}
+                {projectWorkspaces[item.slug] && <Link href={`/projects/${item.slug}/workspace`} className="font-semibold text-cyan-300">{projectWorkspaces[item.slug]}</Link>}
                 {projectDemos[item.slug] && <>
                   <Link href={`/projects/${item.slug}/demo`} className="font-semibold text-cyan-300">Live demo</Link>
                   <a href={demoRepository} className="text-cyan-300">GitHub</a>

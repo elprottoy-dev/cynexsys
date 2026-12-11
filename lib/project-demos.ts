@@ -16,3 +16,9 @@ export const projectDemos: Record<string, { scope: string; source?: string }> = 
 };
 
 export const demoRepository = "https://github.com/elprottoy-dev/cynexsys/tree/main/components/project-demos";
+
+export const projectWorkspaces: Partial<Record<string, string>> = {
+  spendox: "Expense tracker",
+  climateiq: "Temperature forecasting",
+  routeiq: "Corridor analysis",
+};
