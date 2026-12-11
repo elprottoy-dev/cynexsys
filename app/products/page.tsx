@@ -18,6 +18,7 @@ export default function ProductsPage() {
       description="Explore tools for business operations, document search, task tracking, data profiling, and workflow automation."
     >
       <Link href="/assistant" className="mb-8 inline-block rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-950">Open Cynexsys Assistant</Link>
+      <Link href="/projects/ui-ux" className="mb-8 ms-4 inline-block rounded-lg border border-cyan-300/40 px-5 py-3 font-semibold text-cyan-300">View UI/UX gallery</Link>
       <div className="grid gap-6 md:grid-cols-2">
         {products.map((item, index) => (
           <Reveal key={item.slug} delay={index * 0.05}>
