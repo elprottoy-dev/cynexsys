@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { PortfolioBanner, portfolioCardClass } from "@/components/portfolio-banner";
+import { PortfolioBanner, portfolioBannerFrame, portfolioCardClass } from "@/components/portfolio-banner";
 import Link from "next/link";
 import type { PortfolioProject } from "@/lib/site";
 import { demoRepository, projectDemos, projectWorkspaces } from "@/lib/project-demos";
@@ -49,22 +49,26 @@ export default function ProjectsShowcase({ items }: { items: PortfolioProject[] 
           <Reveal key={item.slug} delay={index * 0.04}>
             <GlassCard className={portfolioCardClass}>
               {item.artwork ? (
-                <Image
-                  {...item.artwork}
-                  sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
-                  className="block h-auto w-full shrink-0 border-b border-[color:var(--line)]"
-                />
+                <div className={`${portfolioBannerFrame} relative`} style={{ backgroundColor: "#053125" }}>
+                  <div className="absolute inset-x-5 inset-y-2 sm:inset-x-8 md:inset-y-3">
+                    <Image
+                      src={item.artwork.src}
+                      alt={item.artwork.alt}
+                      fill
+                      sizes="(min-width: 1280px) 530px, (min-width: 768px) 45vw, 90vw"
+                      className="object-contain"
+                    />
+                  </div>
+                </div>
               ) : <PortfolioBanner slug={item.slug} title={item.title} />}
               <div className="flex flex-1 flex-col p-5 sm:p-7">
-                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                  <div>
-                    <div className="text-xs uppercase tracking-[0.28em] text-cyan-300">{item.category}</div>
-                    <h2 className="mt-4 text-2xl font-black leading-tight">{item.title}</h2>
-                  </div>
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                  <div className="text-xs uppercase tracking-[0.28em] text-cyan-300">{item.category}</div>
                   <span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-200">
                     {projectDemos[item.slug] ? "Demo available" : item.status}
                   </span>
                 </div>
+                <h2 className="mt-3 text-2xl font-black leading-tight">{item.title}</h2>
 
                 <p className="mt-5 flex-1 leading-8 text-[color:var(--muted)]">{item.summary}</p>
 
