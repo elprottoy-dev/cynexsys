@@ -64,9 +64,12 @@ export default function ProjectsShowcase({ items }: { items: PortfolioProject[] 
               <div className="flex flex-1 flex-col p-5 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                   <div className="text-xs uppercase tracking-[0.28em] text-cyan-300">{item.category}</div>
-                  <span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-200">
-                    {projectDemos[item.slug] ? "Demo available" : item.status}
-                  </span>
+                  <Link
+                    href={{ pathname: "/contact", query: { project: item.slug } }}
+                    className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-300 hover:underline"
+                  >
+                    Let’s discuss this project
+                  </Link>
                 </div>
                 <h2 className="mt-3 text-2xl font-black leading-tight">{item.title}</h2>
 
@@ -90,7 +93,7 @@ export default function ProjectsShowcase({ items }: { items: PortfolioProject[] 
                     <a href={demoRepository} className="text-cyan-300">GitHub</a>
                   </>}
                   <Link href={`/projects/${item.slug}`} className="inline-flex items-center gap-2 text-cyan-300 transition hover:text-cyan-200">
-                    Open case study
+                    See details about {item.title}
                     <span aria-hidden="true">→</span>
                   </Link>
                 </div>

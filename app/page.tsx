@@ -51,13 +51,13 @@ export default function HomePage() {
             <Float>
               <GlassCard className="p-5 md:p-6">
                 <div className="grid gap-5 rounded-[1.5rem] border border-[color:var(--line)] bg-[color:var(--panel)] p-5">
-                  <div className="flex items-center justify-between border-b border-[color:var(--line)] pb-4">
+                  <div className="flex items-center justify-between gap-4 border-b border-[color:var(--line)] pb-4">
                     <div>
                       <div className="text-xs uppercase tracking-[0.35em] text-cyan-300">Command Surface</div>
                       <div className="mt-2 text-2xl font-black md:text-3xl">Cynexsys Capability Matrix</div>
                     </div>
-                    <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-cyan-300/25 bg-black/40">
-                      <Image src="/logo.jpg" alt="Cynexsys logo" fill className="object-cover" />
+                    <div className="relative size-20 shrink-0 overflow-hidden rounded-xl border border-cyan-300/25 bg-black/40">
+                      <Image src="/icon.png" alt="Cynexsys logo" fill sizes="80px" className="object-contain" />
                     </div>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
