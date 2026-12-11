@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { demoRepository, projectDemos } from "@/lib/project-demos";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { Download, Smartphone } from "lucide-react";
@@ -27,6 +29,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const item = projects.find((entry) => entry.slug === slug);
   if (!item) notFound();
 
+  const demo = projectDemos[slug];
+
   return (
     <PageShell eyebrow="Case study" title={item.title} description={item.summary}>
       {slug === "clima" && (
@@ -49,7 +53,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <GlassCard className="p-8 md:p-10">
             <div className="flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-200">
-                {item.status}
+                {demo ? "Demo available" : item.status}
               </span>
               <Pill>{item.category}</Pill>
             </div>
@@ -85,12 +89,15 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               ))}
             </div>
 
-            <div className="mt-6 rounded-2xl border border-dashed border-cyan-300/25 bg-cyan-300/5 p-5">
-              <div className="text-sm font-semibold text-cyan-200">Presentation-ready case study layout</div>
-              <p className="mt-3 text-sm leading-7 text-[color:var(--muted)]">
-                This section is designed to hold future screenshots, dashboards, diagrams, or live proof assets without needing to redesign the project page again.
-              </p>
-            </div>
+            {demo && <div className="mt-6 grid gap-3 rounded-2xl border border-cyan-300/25 p-5">
+              <p>{demo.scope}</p>
+              <div className="flex flex-wrap gap-4 text-cyan-300">
+                <Link href={`/projects/${slug}/demo`} className="font-semibold">Open live demo</Link>
+                <a href={demoRepository}>Demo source on GitHub</a>
+                {demo.source && <a href={`https://github.com/elprottoy-dev/${demo.source}`}>Original GitHub repository</a>}
+              </div>
+            </div>}
+            {slug === "clima" && <a className="mt-6 inline-block text-cyan-300" href="https://github.com/elprottoy-dev/Clima">CliMa source on GitHub</a>}
           </GlassCard>
         </Reveal>
       </div>

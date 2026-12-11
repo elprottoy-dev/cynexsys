@@ -1,3 +1,4 @@
+import { demoRepository, projectDemos } from "@/lib/project-demos";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -229,9 +230,9 @@ export default function HomePage() {
         <Container>
           <Reveal>
             <SectionHeading
-              eyebrow="Completed Projects"
-              title=" “Crafted through our work, delivering impact that speaks for itself.” "
-              text="Each project direction is built to turn into a real case study with challenge, solution, outcomes, stack, and role."
+              eyebrow="Projects"
+              title="Explore our work"
+              text="Open a case study, launch a demo, or browse the source code."
             />
           </Reveal>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -244,7 +245,11 @@ export default function HomePage() {
                   <div className="mt-5 flex flex-wrap gap-2">
                     {item.stack.map((stack) => <Pill key={stack}>{stack}</Pill>)}
                   </div>
-                  <div className="mt-5">
+                  <div className="mt-5 flex flex-wrap gap-4">
+                    {projectDemos[item.slug] && <>
+                      <Link href={`/projects/${item.slug}/demo`} className="font-semibold text-cyan-300">Live demo</Link>
+                      <a href={demoRepository} className="text-cyan-300">GitHub</a>
+                    </>}
                     <Link href={`/projects/${item.slug}`} className="inline-flex items-center gap-2 text-cyan-300">
                       View case study <ArrowRight className="h-4 w-4" />
                     </Link>

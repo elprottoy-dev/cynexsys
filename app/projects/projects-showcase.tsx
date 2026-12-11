@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { demoRepository, projectDemos } from "@/lib/project-demos";
 import { useMemo, useState } from "react";
 import { Reveal } from "@/components/animated";
 import { GlassCard, Pill } from "@/components/ui";
@@ -63,7 +64,7 @@ export default function ProjectsShowcase({ items }: { items: ProjectItem[] }) {
                   <h2 className="mt-4 text-2xl font-black leading-tight">{item.title}</h2>
                 </div>
                 <span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-200">
-                  {item.status}
+                  {projectDemos[item.slug] ? "Demo available" : item.status}
                 </span>
               </div>
 
@@ -80,7 +81,11 @@ export default function ProjectsShowcase({ items }: { items: ProjectItem[] }) {
                 <p className="mt-3 text-sm leading-7 text-[color:var(--muted)]">{item.challenge}</p>
               </div>
 
-              <div className="mt-6">
+              <div className="mt-6 flex flex-wrap gap-4">
+                {projectDemos[item.slug] && <>
+                  <Link href={`/projects/${item.slug}/demo`} className="font-semibold text-cyan-300">Live demo</Link>
+                  <a href={demoRepository} className="text-cyan-300">GitHub</a>
+                </>}
                 <Link href={`/projects/${item.slug}`} className="inline-flex items-center gap-2 text-cyan-300 transition hover:text-cyan-200">
                   Open case study
                   <span aria-hidden="true">→</span>
