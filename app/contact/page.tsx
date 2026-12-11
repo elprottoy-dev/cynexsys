@@ -5,6 +5,7 @@ import { GlassCard } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { commercePackages } from "@/lib/ecommerce";
+import { servicePricing } from "@/lib/service-pricing";
 import { projects, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,12 +14,13 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage({ searchParams }: {
-  searchParams: Promise<{ project?: string | string[]; plan?: string | string[] }>;
+  searchParams: Promise<{ project?: string | string[]; plan?: string | string[]; service?: string | string[] }>;
 }) {
-  const { project, plan } = await searchParams;
+  const { project, plan, service } = await searchParams;
   const selectedProject = projects.find((item) => item.slug === project);
   const selectedPackage = commercePackages.find((item) => item.slug === plan);
-  const inquiry = selectedProject?.title ?? (selectedPackage ? `E-commerce: ${selectedPackage.name}` : undefined);
+  const selectedService = servicePricing.find((item) => item.slug === service);
+  const inquiry = selectedProject?.title ?? selectedService?.title ?? (selectedPackage ? `E-commerce: ${selectedPackage.name}` : undefined);
   return (
     <PageShell
       eyebrow="Contact"
