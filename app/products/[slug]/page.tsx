@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
@@ -25,6 +26,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   return (
     <PageShell eyebrow="Product" title={`${item.name} - ${item.tag}`} description={item.summary}>
+      <Link className="mb-6 inline-block rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-950" href={`/products/${slug}/workspace`}>Open workspace</Link>
       <GlassCard className="p-8">
         <div className="grid gap-4">
           {item.sections.map((section) => (
