@@ -18,7 +18,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-[color:var(--line)] bg-[color:var(--nav)]/90 backdrop-blur-2xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
-          <div className="relative h-12 w-12 overflow-hidden rounded-2xl border border-cyan-300/25 bg-black/40 shadow-[0_0_40px_rgba(34,211,238,0.22)]">
+          <div className="relative h-12 w-12 overflow-hidden rounded-2xl border border-cyan-300/25 bg-black/40 shadow-[0_0_40px_rgba(var(--accent-glow),0.22)]">
             <Image src="/logo.jpg" alt="Cynexsys logo" fill className="object-cover" />
           </div>
           <div className="min-w-0">

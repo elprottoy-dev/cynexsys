@@ -9,13 +9,13 @@ export function Footer() {
     <Reveal>
       <footer className="relative overflow-hidden border-t border-[color:var(--line)] bg-[color:var(--nav)]/75 backdrop-blur-xl">
         <div className="pointer-events-none absolute inset-0 opacity-100">
-          <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(34,211,238,0.9),rgba(168,85,247,0.75),transparent)]" />
+          <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(var(--accent-glow),0.9),rgba(var(--secondary-glow),0.75),transparent)]" />
           <div className="absolute -left-24 top-10 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl" />
           <div className="absolute -right-20 bottom-0 h-56 w-56 rounded-full bg-fuchsia-500/10 blur-3xl" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-6 py-12">
-          <div className="mb-8 rounded-[2rem] border border-[color:var(--line)] bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-6 md:p-8">
+          <div className="mb-8 rounded-[2rem] border border-[color:var(--line)] bg-[linear-gradient(180deg,rgba(var(--surface-glow),0.08),rgba(var(--surface-glow),0.03))] p-6 md:p-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl">
                 <div className="text-sm uppercase tracking-[0.28em] text-cyan-300">
@@ -33,7 +33,7 @@ export function Footer() {
               <div className="flex flex-wrap gap-4">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-2 rounded-2xl bg-cyan-300 px-6 py-3.5 font-semibold text-slate-950 shadow-[0_16px_50px_rgba(34,211,238,0.22)] transition duration-300 hover:-translate-y-[2px] hover:shadow-[0_20px_60px_rgba(34,211,238,0.32)]"
+                  className="group inline-flex items-center gap-2 rounded-2xl bg-cyan-300 px-6 py-3.5 font-semibold text-slate-950 shadow-[0_16px_50px_rgba(var(--accent-glow),0.22)] transition duration-300 hover:-translate-y-[2px] hover:shadow-[0_20px_60px_rgba(var(--accent-glow),0.32)]"
                 >
                   Contact us
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -73,7 +73,7 @@ export function Footer() {
                   href="https://github.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--line)] bg-[color:var(--panel)] transition duration-300 hover:-translate-y-[2px] hover:border-cyan-300/40 hover:text-cyan-300 hover:shadow-[0_0_24px_rgba(34,211,238,0.16)]"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--line)] bg-[color:var(--panel)] transition duration-300 hover:-translate-y-[2px] hover:border-cyan-300/40 hover:text-cyan-300 hover:shadow-[0_0_24px_rgba(var(--accent-glow),0.16)]"
                   aria-label="GitHub"
                 >
                   <Github className="h-4 w-4" />
@@ -83,7 +83,7 @@ export function Footer() {
                   href="https://linkedin.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--line)] bg-[color:var(--panel)] transition duration-300 hover:-translate-y-[2px] hover:border-cyan-300/40 hover:text-cyan-300 hover:shadow-[0_0_24px_rgba(34,211,238,0.16)]"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--line)] bg-[color:var(--panel)] transition duration-300 hover:-translate-y-[2px] hover:border-cyan-300/40 hover:text-cyan-300 hover:shadow-[0_0_24px_rgba(var(--accent-glow),0.16)]"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="h-4 w-4" />
@@ -130,7 +130,7 @@ export function Footer() {
                   </Link>
                 ))}
 
-                <div className="flex items-center gap-3 rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4 transition duration-300 hover:border-cyan-300/30 hover:shadow-[0_0_28px_rgba(34,211,238,0.08)]">
+                <div className="flex items-center gap-3 rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4 transition duration-300 hover:border-cyan-300/30 hover:shadow-[0_0_28px_rgba(var(--accent-glow),0.08)]">
                   <Mail className="h-4 w-4 text-cyan-300" />
                   <a
                     href={`mailto:${site.email}`}
@@ -140,7 +140,7 @@ export function Footer() {
                   </a>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4 transition duration-300 hover:border-cyan-300/30 hover:shadow-[0_0_28px_rgba(34,211,238,0.08)]">
+                <div className="flex items-start gap-3 rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4 transition duration-300 hover:border-cyan-300/30 hover:shadow-[0_0_28px_rgba(var(--accent-glow),0.08)]">
                   <MapPin className="mt-[2px] h-4 w-4 text-cyan-300" />
                   <div className="leading-6">
                     <div>{site.addressLines[0]}</div>

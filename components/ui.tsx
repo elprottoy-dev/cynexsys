@@ -18,7 +18,7 @@ export function SectionHeading({ eyebrow, title, text }: { eyebrow: string; titl
 export function GlassCard({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div className={`relative overflow-hidden rounded-[1.75rem] border border-[color:var(--line)] bg-[color:var(--panel)] shadow-2xl shadow-black/20 backdrop-blur-xl transition duration-300 hover:translate-y-[-2px] hover:border-cyan-300/30 ${className}`}>
-      <div className="absolute inset-0 pointer-events-none opacity-70 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.08),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.08),transparent_40%)]" />
+      <div className="absolute inset-0 pointer-events-none opacity-70 bg-[radial-gradient(circle_at_top_left,rgba(var(--accent-glow),0.08),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(var(--secondary-glow),0.08),transparent_40%)]" />
       <div className="relative">{children}</div>
     </div>
   );
@@ -31,7 +31,7 @@ export function Pill({ children }: { children: ReactNode }) {
 export function CTAButtons() {
   return (
     <div className="mt-8 flex flex-wrap gap-4">
-      <Link href="/projects" className="rounded-2xl bg-cyan-300 px-6 py-3.5 font-semibold text-slate-950 shadow-[0_16px_50px_rgba(34,211,238,0.24)] transition hover:-translate-y-[2px]">
+      <Link href="/projects" className="rounded-2xl bg-cyan-300 px-6 py-3.5 font-semibold text-slate-950 shadow-[0_16px_50px_rgba(var(--accent-glow),0.24)] transition hover:-translate-y-[2px]">
         Explore projects
       </Link>
       <Link href="/contact" className="rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] px-6 py-3.5 font-semibold transition hover:bg-white/[0.08]">
