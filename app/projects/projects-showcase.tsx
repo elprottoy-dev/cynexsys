@@ -82,6 +82,7 @@ export default function ProjectsShowcase({ items }: { items: ProjectItem[] }) {
               </div>
 
               <div className="mt-6 flex flex-wrap gap-4">
+                {item.slug === "spendox" && <Link href="/projects/spendox/workspace" className="font-semibold text-cyan-300">Expense tracker</Link>}
                 {projectDemos[item.slug] && <>
                   <Link href={`/projects/${item.slug}/demo`} className="font-semibold text-cyan-300">Live demo</Link>
                   <a href={demoRepository} className="text-cyan-300">GitHub</a>

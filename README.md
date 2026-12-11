@@ -48,3 +48,10 @@ Copy `.env.example` to `.env.local` and set:
 - SMTP_USER
 - SMTP_PASS
 - CONTACT_EMAIL
+
+## SpendoX
+
+Apply `cynexsys-platform/database/spendox.sql` in the Supabase project identified in
+`cynexsys-platform/assistant-config.ts`. Set `NEXT_PUBLIC_CYNEXSYS_DATABASE_KEY` to
+that project's publishable key and allow the deployed
+`/projects/spendox/workspace` URL in Supabase Auth's redirect list for email confirmation.
