@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { PortfolioBanner, portfolioBannerFrame, portfolioCardClass } from "@/components/portfolio-banner";
+import { PortfolioBanner, portfolioCardClass } from "@/components/portfolio-banner";
 import Link from "next/link";
 import type { PortfolioProject } from "@/lib/site";
 import { demoRepository, projectDemos, projectWorkspaces } from "@/lib/project-demos";
@@ -32,7 +32,7 @@ export default function ProjectsShowcase({ items }: { items: PortfolioProject[] 
                 onClick={() => setActive(filter)}
                 className={`rounded-full border px-4 py-2 text-sm transition ${
                   activeState
-                    ? "border-cyan-300 bg-cyan-300 text-slate-950 shadow-[0_16px_40px_rgba(34,211,238,0.18)]"
+                    ? "border-cyan-300 bg-cyan-300 text-slate-950 shadow-[0_16px_40px_rgba(var(--accent-glow),0.18)]"
                     : "border-[color:var(--line)] bg-[color:var(--panel)] text-[color:var(--text)] hover:border-cyan-300/35 hover:bg-white/[0.06]"
                 }`}
                 aria-pressed={activeState}
@@ -49,9 +49,11 @@ export default function ProjectsShowcase({ items }: { items: PortfolioProject[] 
           <Reveal key={item.slug} delay={index * 0.04}>
             <GlassCard className={portfolioCardClass}>
               {item.artwork ? (
-                <div className={portfolioBannerFrame} style={{ backgroundColor: "#053125" }}>
-                  <Image {...item.artwork} sizes="(min-width: 768px) 50vw, 100vw" className="h-full w-full object-contain" />
-                </div>
+                <Image
+                  {...item.artwork}
+                  sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+                  className="block h-auto w-full shrink-0 border-b border-[color:var(--line)]"
+                />
               ) : <PortfolioBanner slug={item.slug} title={item.title} />}
               <div className="flex flex-1 flex-col p-5 sm:p-7">
                 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">

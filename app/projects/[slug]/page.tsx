@@ -69,7 +69,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               </div>
             </div>
 
-            <div className="mt-6 rounded-3xl border border-[color:var(--line)] bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03))] p-6 md:p-8">
+            <div className="mt-6 rounded-3xl border border-[color:var(--line)] bg-[linear-gradient(180deg,rgba(var(--surface-glow),0.06),rgba(var(--surface-glow),0.03))] p-6 md:p-8">
               <div className="text-sm uppercase tracking-[0.24em] text-cyan-300">Solution overview</div>
               <p className="mt-4 max-w-4xl leading-8 text-[color:var(--muted)]">{item.solution}</p>
               <div className="mt-6 flex flex-wrap gap-2">

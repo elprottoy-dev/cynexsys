@@ -96,10 +96,10 @@ export default function AboutPage() {
         </div>
       </PageShell>
 
-      <section className="relative my-20 border-y border-[color:var(--line)] bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] py-20 md:py-24">
+      <section className="relative my-20 border-y border-[color:var(--line)] bg-[linear-gradient(180deg,rgba(var(--surface-glow),0.04),rgba(var(--surface-glow),0.02))] py-20 md:py-24">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(34,211,238,0.9),rgba(168,85,247,0.75),transparent)]" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgba(168,85,247,0.75),rgba(34,211,238,0.9),transparent)]" />
+          <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(var(--accent-glow),0.9),rgba(var(--secondary-glow),0.75),transparent)]" />
+          <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgba(var(--secondary-glow),0.75),rgba(var(--accent-glow),0.9),transparent)]" />
           <div className="absolute left-0 top-10 h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl" />
           <div className="absolute right-0 bottom-10 h-56 w-56 rounded-full bg-fuchsia-500/10 blur-3xl" />
         </div>
@@ -124,7 +124,7 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 2xl:grid-cols-4">
             {principles.map((item, index) => (
               <Reveal key={item} delay={index * 0.04}>
-                <div className="group h-full rounded-[2rem] border border-[color:var(--line)] bg-[color:var(--panel)] p-6 md:p-7 transition duration-300 hover:-translate-y-[6px] hover:border-cyan-300/35 hover:shadow-[0_24px_80px_rgba(34,211,238,0.10)]">
+                <div className="group h-full rounded-[2rem] border border-[color:var(--line)] bg-[color:var(--panel)] p-6 md:p-7 transition duration-300 hover:-translate-y-[6px] hover:border-cyan-300/35 hover:shadow-[0_24px_80px_rgba(var(--accent-glow),0.10)]">
                   <div className="flex items-center justify-between">
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-300/10 text-cyan-300 ring-1 ring-cyan-300/20">
                       <span className="text-lg font-bold">
@@ -177,7 +177,7 @@ export default function AboutPage() {
                 <div className="mt-8 flex flex-wrap justify-center gap-4">
                   <Link
                     href="/contact"
-                    className="rounded-2xl bg-cyan-300 px-8 py-4 font-semibold text-slate-950 shadow-[0_16px_50px_rgba(34,211,238,0.24)] transition hover:-translate-y-[2px]"
+                    className="rounded-2xl bg-cyan-300 px-8 py-4 font-semibold text-slate-950 shadow-[0_16px_50px_rgba(var(--accent-glow),0.24)] transition hover:-translate-y-[2px]"
                   >
                     Contact us
                   </Link>
