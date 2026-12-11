@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "SpendoX",
+    "slug": "spendox",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.cynexsys.spendox",
+      "supportsTablet": true,
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.cynexsys.spendox",
+      "versionCode": 1
+    },
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  }
+}

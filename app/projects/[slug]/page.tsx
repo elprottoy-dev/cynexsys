@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ClimaCredits } from "@/components/clima-credits";
 import { demoRepository, projectDemos, projectWorkspaces } from "@/lib/project-demos";
 import { Download, Smartphone } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -42,10 +43,10 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <div className="flex-1">
               <h2 className="text-xl font-semibold">CliMa for Android</h2>
               <p className="mt-2 text-sm text-[color:var(--muted)]">Version 18 · APK · 3.1 MB</p>
-              <p className="mt-2 text-sm text-[color:var(--muted)]">Developed by Cynexsys IT and the Center for People and Environ (CPE).</p>
             </div>
             <a href="https://raw.githubusercontent.com/elprottoy-dev/Clima/93792a622ecdd9bf2ae216513d18faabc1765b7c/public/downloads/CliMa-v18-signed.apk" className="inline-flex items-center gap-2 rounded-xl bg-emerald-300 px-5 py-3 font-semibold text-slate-950"><Download size={20} aria-hidden="true" /> Download APK</a>
           </div>
+          <ClimaCredits />
         </GlassCard>
       )}
       <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">

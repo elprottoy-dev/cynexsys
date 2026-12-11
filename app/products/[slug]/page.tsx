@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
 import { GlassCard } from "@/components/ui";
-import { products } from "@/lib/site";
+import { products } from "@/lib/products";
 
 export async function generateStaticParams() {
   return products.map((item) => ({ slug: item.slug }));
@@ -26,7 +26,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   return (
     <PageShell eyebrow="Product" title={`${item.name} - ${item.tag}`} description={item.summary}>
-      <Link className="mb-6 inline-block rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-950" href={`/products/${slug}/workspace`}>Open workspace</Link>
+      <Link className="mb-6 inline-block rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-950" href={`/products/${slug}/workspace`}>{item.workspaceUrl ? "Sign in to ERP" : "Open workspace"}</Link>
       <GlassCard className="p-8">
         <div className="grid gap-4">
           {item.sections.map((section) => (
