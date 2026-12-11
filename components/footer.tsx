@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Github, Linkedin, ArrowRight } from "lucide-react";
+import { Mail, MapPin, Linkedin, ArrowRight } from "lucide-react";
 import { navItems, secondaryNav, site } from "@/lib/site";
 import { Reveal } from "@/components/animated";
 
@@ -69,16 +69,6 @@ export function Footer() {
               </p>
 
               <div className="mt-6 flex gap-4">
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--line)] bg-[color:var(--panel)] transition duration-300 hover:-translate-y-[2px] hover:border-cyan-300/40 hover:text-cyan-300 hover:shadow-[0_0_24px_rgba(var(--accent-glow),0.16)]"
-                  aria-label="GitHub"
-                >
-                  <Github className="h-4 w-4" />
-                </a>
-
                 <a
                   href="https://linkedin.com"
                   target="_blank"

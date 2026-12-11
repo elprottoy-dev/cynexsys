@@ -9,7 +9,6 @@ export default function QualityCheckPage() {
     <nav className="mt-6 flex flex-wrap gap-5 text-cyan-400" aria-label="Related tools">
       <Link href="/products/autoforge/workspace">Autoforge workspace</Link>
       <Link href="/products/nexgrid/indicator-report">Survey indicator reporting</Link>
-      <a href="https://github.com/elprottoy-dev/cynexsys/blob/main/cynexsys-platform/quality-check.tsx">Source on GitHub</a>
     </nav>
   </PageShell>;
 }
