@@ -19,21 +19,26 @@ const banners = new Map(sheets.flatMap(({ rows, slugs }, sheet) => slugs.map((sl
   }] as const;
 })));
 
+export const portfolioCardClass = "h-full [&>div:last-child]:flex [&>div:last-child]:h-full [&>div:last-child]:flex-col";
+export const portfolioBannerFrame = "grid aspect-[1400/216] shrink-0 place-items-center overflow-hidden bg-slate-950";
+
 export function PortfolioBanner({ slug, title }: { slug: string; title: string }) {
   const banner = banners.get(slug);
   if (!banner) return null;
 
   return (
-    <img
-      src={banner.src}
-      alt={`${title} UI/UX concept`}
-      loading="lazy"
-      decoding="async"
-      className="mt-5 block w-full rounded-xl object-cover"
-      style={{
-        aspectRatio: `1400 / ${banner.height}`,
-        objectPosition: `center ${banner.offset}%`,
-      }}
-    />
+    <div className={portfolioBannerFrame}>
+      <img
+        src={banner.src}
+        alt={`${title} UI/UX concept`}
+        loading="lazy"
+        decoding="async"
+        className="block w-full object-cover"
+        style={{
+          aspectRatio: `1400 / ${banner.height}`,
+          objectPosition: `center ${banner.offset}%`,
+        }}
+      />
+    </div>
   );
 }
