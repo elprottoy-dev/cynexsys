@@ -91,7 +91,8 @@ export function Footer() {
               </div>
 
               <div className="mt-6 text-sm text-[color:var(--muted)]">
-                © {new Date().getFullYear()} Cynexsys IT
+                <Link href="/" className="font-semibold hover:text-cyan-300">Powered by Cynexsys IT</Link>
+                <div className="mt-1">© {new Date().getFullYear()} Cynexsys IT</div>
               </div>
             </div>
 
