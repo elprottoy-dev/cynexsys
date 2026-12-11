@@ -4,6 +4,7 @@ import { PageShell } from "@/components/page-shell";
 import { GlassCard } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { commercePackages } from "@/lib/ecommerce";
 import { projects, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,10 +13,12 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage({ searchParams }: {
-  searchParams: Promise<{ project?: string | string[] }>;
+  searchParams: Promise<{ project?: string | string[]; plan?: string | string[] }>;
 }) {
-  const { project } = await searchParams;
+  const { project, plan } = await searchParams;
   const selectedProject = projects.find((item) => item.slug === project);
+  const selectedPackage = commercePackages.find((item) => item.slug === plan);
+  const inquiry = selectedProject?.title ?? (selectedPackage ? `E-commerce: ${selectedPackage.name}` : undefined);
   return (
     <PageShell
       eyebrow="Contact"
@@ -30,7 +33,7 @@ export default async function ContactPage({ searchParams }: {
             Share your goals, timeline, organization type, and delivery expectations. Cynexsys IT is positioned for websites, platforms, AI systems, research software, and future ready infrastructure design.
           </p>
           <div className="mt-6">
-            <ContactForm key={selectedProject?.slug} projectTitle={selectedProject?.title} />
+            <ContactForm key={inquiry} projectTitle={inquiry} />
           </div>
         </GlassCard>
 
