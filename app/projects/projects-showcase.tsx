@@ -4,7 +4,7 @@ import Image from "next/image";
 import { PortfolioBanner, portfolioBannerFrame, portfolioCardClass } from "@/components/portfolio-banner";
 import Link from "next/link";
 import type { PortfolioProject } from "@/lib/site";
-import { demoRepository, projectDemos, projectWorkspaces } from "@/lib/project-demos";
+import { projectDemos, projectWorkspaces } from "@/lib/project-demos";
 import { useMemo, useState } from "react";
 import { Reveal } from "@/components/animated";
 import { GlassCard, Pill } from "@/components/ui";
@@ -88,10 +88,7 @@ export default function ProjectsShowcase({ items }: { items: PortfolioProject[] 
 
                 <div className="mt-6 flex flex-wrap gap-4">
                   {projectWorkspaces[item.slug] && <Link href={`/projects/${item.slug}/workspace`} className="font-semibold text-cyan-300">{projectWorkspaces[item.slug]}</Link>}
-                  {projectDemos[item.slug] && <>
-                    <Link href={`/projects/${item.slug}/demo`} className="font-semibold text-cyan-300">Live demo</Link>
-                    <a href={demoRepository} className="text-cyan-300">GitHub</a>
-                  </>}
+                  {projectDemos[item.slug] && <Link href={`/projects/${item.slug}/demo`} className="font-semibold text-cyan-300">Live demo</Link>}
                   <Link href={`/projects/${item.slug}`} className="inline-flex items-center gap-2 text-cyan-300 transition hover:text-cyan-200">
                     See details about {item.title}
                     <span aria-hidden="true">→</span>

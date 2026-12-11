@@ -23,7 +23,6 @@ export default async function ProductWorkspace({ params }: { params: Promise<{ s
       <Link href={`/products/${slug}`}>Product overview</Link>
       {slug === "autoforge" && <Link href="/products/autoforge/quality-check">Field Data Quality Checks</Link>}
       {slug === "nexgrid" && <Link href="/products/nexgrid/indicator-report">Survey indicator reporting</Link>}
-      <a href="https://github.com/elprottoy-dev/cynexsys/tree/main/cynexsys-platform">Source on GitHub</a>
     </nav>
   </PageShell>;
 }

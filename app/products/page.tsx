@@ -39,7 +39,6 @@ export default function ProductsPage() {
           </Reveal>
         ))}
       </div>
-      <Link href="/projects/ui-ux" className="mt-8 inline-block text-cyan-300 hover:underline">Browse all UI/UX concepts</Link>
     </PageShell>
   );
 }

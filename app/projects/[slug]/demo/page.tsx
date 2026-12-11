@@ -7,7 +7,7 @@ import { Backtest, Forecast, Screening, Traffic } from "@/components/project-dem
 import { Raid, Spatial } from "@/components/project-demos/interactive";
 import { Access, Feeder, Soil, Voice } from "@/components/project-demos/simulations";
 import { Education, Hospital, Ledger } from "@/components/project-demos/workflows";
-import { demoRepository, projectDemos } from "@/lib/project-demos";
+import { projectDemos } from "@/lib/project-demos";
 import { projects } from "@/lib/site";
 
 const demos: Record<string, ComponentType> = {
@@ -43,8 +43,6 @@ export default async function ProjectDemo({ params }: { params: Promise<{ slug: 
       <GlassCard className="p-5 md:p-8"><Demo /></GlassCard>
       <nav aria-label="Project links" className="mt-6 flex flex-wrap gap-5 text-cyan-400">
         <Link href={`/projects/${slug}`}>Case study</Link>
-        <a href={demoRepository}>Demo source on GitHub</a>
-        {demo.source && <a href={`https://github.com/elprottoy-dev/${demo.source}`}>Original GitHub repository</a>}
       </nav>
     </PageShell>
   );
