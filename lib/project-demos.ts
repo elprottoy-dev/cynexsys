@@ -21,4 +21,7 @@ export const projectWorkspaces: Partial<Record<string, string>> = {
   spendox: "Expense tracker",
   climateiq: "Temperature forecasting",
   routeiq: "Corridor analysis",
+  "cashflow-cynex-rcm-dashboard": "Claim reconciliation",
+  "krishoker-shor": "Soil moisture monitoring",
+  "autotrade-ai": "Paper backtesting",
 };
