@@ -16,18 +16,18 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[color:var(--line)] bg-[color:var(--nav)]/90 backdrop-blur-2xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:gap-4 sm:px-5 md:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
-          <div className="relative h-12 w-12 overflow-hidden rounded-2xl border border-cyan-300/25 bg-black/40 shadow-[0_0_40px_rgba(var(--accent-glow),0.22)]">
-            <Image src="/logo.jpg" alt="Cynexsys logo" fill className="object-cover" />
+          <div className="relative size-20 shrink-0 overflow-hidden rounded-xl border border-cyan-300/25 bg-black/40 shadow-[0_0_32px_rgba(var(--accent-glow),0.18)] sm:size-24">
+            <Image src="/icon.png" alt="Cynexsys logo" fill sizes="(min-width: 640px) 96px, 80px" priority className="object-contain" />
           </div>
           <div className="min-w-0">
-            <div className="truncate text-lg font-black tracking-[0.2em] md:text-2xl">{site.name.toUpperCase()}</div>
-            <div className="hidden text-[10px] uppercase tracking-[0.28em] text-[color:var(--muted)] sm:block">{site.tagline}</div>
+            <div className="text-sm font-black leading-tight tracking-[0.12em] sm:text-xl xl:text-lg 2xl:text-2xl">{site.name.toUpperCase()}</div>
+            <div className="hidden text-[10px] uppercase tracking-[0.16em] text-[color:var(--muted)] lg:block xl:max-w-36 2xl:max-w-none">{site.tagline}</div>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm text-[color:var(--muted)] xl:flex">
+        <nav className="hidden items-center gap-4 2xl:gap-5 text-sm text-[color:var(--muted)] xl:flex">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (
@@ -38,7 +38,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           <div className="hidden lg:block">
             <ThemeToggle />
           </div>

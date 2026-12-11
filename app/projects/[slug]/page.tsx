@@ -53,9 +53,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <Reveal>
           <GlassCard className="p-8 md:p-10">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-200">
-                {demo ? "Demo available" : item.status}
-              </span>
+              <Link
+                href={{ pathname: "/contact", query: { project: item.slug } }}
+                className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-300 hover:underline"
+              >
+                Let’s discuss this project
+              </Link>
               <Pill>{item.category}</Pill>
             </div>
             <div className="mt-8 grid gap-6 md:grid-cols-2">

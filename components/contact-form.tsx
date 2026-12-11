@@ -13,8 +13,8 @@ const initialState = {
   goals: "",
 };
 
-export function ContactForm() {
-  const [form, setForm] = useState(initialState);
+export function ContactForm({ projectTitle = "" }: { projectTitle?: string }) {
+  const [form, setForm] = useState({ ...initialState, projectType: projectTitle });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -28,7 +28,7 @@ export function ContactForm() {
       });
       if (!res.ok) throw new Error("Request failed");
       setStatus("sent");
-      setForm(initialState);
+      setForm({ ...initialState, projectType: projectTitle });
     } catch {
       setStatus("error");
     }

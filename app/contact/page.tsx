@@ -4,14 +4,18 @@ import { PageShell } from "@/components/page-shell";
 import { GlassCard } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
 import { NewsletterForm } from "@/components/newsletter-form";
-import { site } from "@/lib/site";
+import { projects, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Start a project with Cynexsys IT.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: {
+  searchParams: Promise<{ project?: string | string[] }>;
+}) {
+  const { project } = await searchParams;
+  const selectedProject = projects.find((item) => item.slug === project);
   return (
     <PageShell
       eyebrow="Contact"
@@ -26,7 +30,7 @@ export default function ContactPage() {
             Share your goals, timeline, organization type, and delivery expectations. Cynexsys IT is positioned for websites, platforms, AI systems, research software, and future ready infrastructure design.
           </p>
           <div className="mt-6">
-            <ContactForm />
+            <ContactForm key={selectedProject?.slug} projectTitle={selectedProject?.title} />
           </div>
         </GlassCard>
 
