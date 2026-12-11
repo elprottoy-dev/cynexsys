@@ -20,7 +20,7 @@ export default function ServicesPage() {
     >
       <GlassCard className="mb-6 p-6 sm:p-8">
         <h2 className="text-3xl font-black">E-commerce development</h2>
-        <p className="mt-3 max-w-2xl text-[color:var(--muted)]">Try three storefront demos and compare packages for your online store in BDT and USD.</p>
+        <p className="mt-3 max-w-2xl text-[color:var(--muted)]">Browse storefront designs and compare packages for your online store in BDT and USD.</p>
         <Link href="/services/ecommerce" className="mt-5 inline-block font-semibold text-cyan-300 hover:underline">View storefront templates and pricing</Link>
       </GlassCard>
       <div className="grid gap-6 md:grid-cols-2">
