@@ -7,7 +7,7 @@ import { GlassCard } from "@/components/ui";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn who Cynexsys IT is, what drives the company, and why the founder vision is built around intelligence systems.",
+    "Cynexsys IT was founded on January 9, 2019. Read how a virtual office and online shifts shaped our early projects during COVID-19.",
 };
 
 const principles = [
@@ -26,9 +26,35 @@ export default function AboutPage() {
     <>
       <PageShell
         eyebrow="About"
-        title="Who we are, why we exist, and what makes Cynexsys IT different."
-        description="Cynexsys IT is built to help organizations move from fragmented software into connected intelligence systems."
+        title="About Cynexsys IT"
+        description="Founded on January 9, 2019, Cynexsys IT builds software and connected systems for organizations."
       >
+        <Reveal>
+          <GlassCard className="mb-6 p-8 md:p-10">
+            <div className="max-w-3xl">
+              <h2 className="text-3xl font-black leading-tight">How we started</h2>
+              <p className="mt-5 leading-8 text-[color:var(--muted)]">
+                Cynexsys IT was founded on <time dateTime="2019-01-09">January 9, 2019</time>,
+                before the COVID-19 pandemic. We began operations during the pandemic,
+                with a virtual office as our shared workplace.
+              </p>
+              <p className="mt-4 leading-8 text-[color:var(--muted)]">
+                We worked in online shifts and collaborated remotely. The virtual office
+                gave us a place to coordinate project work and hand it over between shifts.
+                Most of the projects in our portfolio took shape during that period.
+              </p>
+              <p className="mt-4 leading-8 text-[color:var(--muted)]">
+                Today, Cynexsys IT is a team of 12 dedicated, hardworking employees.
+                The collaboration that shaped our early projects still guides how we
+                work together across research, design, and engineering.
+              </p>
+              <Link href="/projects" className="mt-6 inline-block font-semibold text-cyan-300 hover:text-cyan-200">
+                Explore our projects
+              </Link>
+            </div>
+          </GlassCard>
+        </Reveal>
+
         <div className="grid gap-6 lg:grid-cols-2">
           <Reveal>
             <GlassCard className="h-full p-8 md:p-10">
