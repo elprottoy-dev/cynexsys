@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { PortfolioBanner } from "@/components/portfolio-banner";
 import Link from "next/link";
 import type { PortfolioProject } from "@/lib/site";
 import { demoRepository, projectDemos, projectWorkspaces } from "@/lib/project-demos";
@@ -57,9 +58,9 @@ export default function ProjectsShowcase({ items }: { items: PortfolioProject[] 
                 </span>
               </div>
 
-              {item.artwork && (
+              {item.artwork ? (
                 <Image {...item.artwork} sizes="(min-width: 1280px) 360px, (min-width: 768px) 45vw, 90vw" className="mt-5 h-auto w-full rounded-xl" />
-              )}
+              ) : <PortfolioBanner slug={item.slug} title={item.title} />}
 
               <p className="mt-5 flex-1 leading-8 text-[color:var(--muted)]">{item.summary}</p>
 

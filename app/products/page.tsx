@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PortfolioBanner } from "@/components/portfolio-banner";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/animated";
 import { GlassCard } from "@/components/ui";
@@ -18,13 +19,13 @@ export default function ProductsPage() {
       description="Explore tools for business operations, document search, task tracking, data profiling, and workflow automation."
     >
       <Link href="/assistant" className="mb-8 inline-block rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-950">Open Cynexsys Assistant</Link>
-      <Link href="/projects/ui-ux" className="mb-8 ms-4 inline-block rounded-lg border border-cyan-300/40 px-5 py-3 font-semibold text-cyan-300">View UI/UX gallery</Link>
       <div className="grid gap-6 md:grid-cols-2">
         {products.map((item, index) => (
           <Reveal key={item.slug} delay={index * 0.05}>
             <GlassCard className="p-8">
               <div className="text-sm uppercase tracking-[0.3em] text-cyan-300">{item.tag}</div>
               <h2 className="mt-3 text-3xl font-black tracking-[0.12em]">{item.name}</h2>
+              <PortfolioBanner slug={item.slug} title={item.name} />
               <p className="mt-5 leading-8 text-[color:var(--muted)]">{item.summary}</p>
               <div className="mt-5 flex flex-wrap gap-4">
                 <Link href={`/products/${item.slug}/workspace`} className="font-semibold text-cyan-300">{item.workspaceUrl ? "Sign in to ERP" : "Open workspace"}</Link>
@@ -36,6 +37,7 @@ export default function ProductsPage() {
           </Reveal>
         ))}
       </div>
+      <Link href="/projects/ui-ux" className="mt-8 inline-block text-cyan-300 hover:underline">Browse all UI/UX concepts</Link>
     </PageShell>
   );
 }
