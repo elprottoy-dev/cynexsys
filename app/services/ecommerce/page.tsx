@@ -7,7 +7,7 @@ import { commercePackages, storeTemplates } from "@/lib/ecommerce";
 
 export const metadata: Metadata = {
   title: "E-commerce Stores and Pricing",
-  description: "Try Cynexsys IT storefront demos and compare e-commerce development packages in BDT and USD.",
+  description: "Browse Cynexsys IT storefront designs and compare e-commerce development packages in BDT and USD.",
 };
 
 export default function EcommercePage() {
@@ -15,10 +15,10 @@ export default function EcommercePage() {
     <PageShell
       eyebrow="E-commerce development"
       title="An online store built for your business."
-      description="Try a storefront, compare packages, and choose how you want to sell online."
+      description="Browse storefront designs, compare packages, and choose how you want to sell online."
     >
       <div className="flex flex-wrap gap-4">
-        <Link href="#storefronts" className="rounded-xl bg-cyan-300 px-5 py-3 font-semibold text-slate-950">Try the storefronts</Link>
+        <Link href="#storefronts" className="rounded-xl bg-cyan-300 px-5 py-3 font-semibold text-slate-950">View storefront designs</Link>
         <Link href="#pricing" className="rounded-xl border border-[color:var(--line)] px-5 py-3 font-semibold">Compare pricing</Link>
       </div>
 
@@ -27,17 +27,14 @@ export default function EcommercePage() {
         <div className="mt-5 grid gap-6 md:grid-cols-3">
           {storeTemplates.map((template) => (
             <GlassCard key={template.slug} className="h-full">
-              <Link href={`/services/ecommerce/${template.slug}`} className="block">
-                <div className="relative aspect-[16/10]">
-                  <Image src={`/ecommerce/${template.slug}.webp`} alt={template.imageAlt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-                </div>
-                <div className="p-5">
-                  <p className="text-sm text-cyan-300">{template.industry}</p>
-                  <h3 className="mt-2 text-2xl font-bold">{template.name}</h3>
-                  <p className="mt-3 leading-7 text-[color:var(--muted)]">{template.description}</p>
-                  <span className="mt-4 inline-block font-semibold text-cyan-300">Open storefront demo</span>
-                </div>
-              </Link>
+              <div className="relative aspect-[16/10]">
+                <Image src={`/ecommerce/${template.slug}.webp`} alt={template.imageAlt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+              </div>
+              <div className="p-5">
+                <p className="text-sm text-cyan-300">{template.industry}</p>
+                <h3 className="mt-2 text-2xl font-bold">{template.name}</h3>
+                <p className="mt-3 leading-7 text-[color:var(--muted)]">{template.description}</p>
+              </div>
             </GlassCard>
           ))}
         </div>

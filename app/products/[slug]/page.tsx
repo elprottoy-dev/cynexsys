@@ -26,7 +26,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   return (
     <PageShell eyebrow="Product" title={`${item.name} - ${item.tag}`} description={item.summary}>
-      <Link className="mb-6 inline-block rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-950" href={`/products/${slug}/workspace`}>{item.workspaceUrl ? "Sign in to ERP" : "Open workspace"}</Link>
+      {item.workspaceUrl && <Link className="mb-6 inline-block rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-950" href={`/products/${slug}/workspace`}>Sign in to ERP</Link>}
       <GlassCard className="p-8">
         <div className="grid gap-4">
           {item.sections.map((section) => (

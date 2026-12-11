@@ -16,7 +16,7 @@ export function ProductShowcase() {
               <h2 className="mt-3 text-3xl font-black tracking-[0.12em]">{item.name}</h2>
               <p className="mt-5 flex-1 leading-8 text-[color:var(--muted)]">{item.summary}</p>
               <div className="mt-5 flex flex-wrap gap-4">
-                <Link href={`/products/${item.slug}/workspace`} className="font-semibold text-cyan-300">{item.workspaceUrl ? "Sign in to ERP" : "Open workspace"}</Link>
+                {item.workspaceUrl && <Link href={`/products/${item.slug}/workspace`} className="font-semibold text-cyan-300">Sign in to ERP</Link>}
                 <Link href={`/products/${item.slug}`} className="text-cyan-300">Open product page</Link>
                 {item.slug === "autoforge" && <Link href="/products/autoforge/quality-check" className="text-cyan-300">Field Data Quality Checks</Link>}
                 {item.slug === "nexgrid" && <Link href="/products/nexgrid/indicator-report" className="text-cyan-300">Survey indicator reporting</Link>}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ClimaCredits } from "@/components/clima-credits";
-import { projectDemos, projectWorkspaces } from "@/lib/project-demos";
+import { projectWorkspaces } from "@/lib/project-demos";
 import { Download, Smartphone } from "lucide-react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
@@ -29,10 +29,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const item = projects.find((entry) => entry.slug === slug);
   if (!item) notFound();
 
-  const demo = projectDemos[slug];
-
   return (
-    <PageShell eyebrow="Case study" title={item.title} description={item.summary}>
+    <PageShell eyebrow="Project details" title={item.title} description={item.summary}>
       {item.artwork && (
         <Image {...item.artwork} sizes="(min-width: 1280px) 1150px, 90vw" className="mb-6 h-auto w-full rounded-2xl" />
       )}
@@ -94,12 +92,6 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             </div>
 
             {projectWorkspaces[slug] && <Link className="mt-6 inline-block font-semibold text-cyan-300" href={`/projects/${slug}/workspace`}>{projectWorkspaces[slug]}</Link>}
-            {demo && <div className="mt-6 grid gap-3 rounded-2xl border border-cyan-300/25 p-5">
-              <p>{demo.scope}</p>
-              <div className="flex flex-wrap gap-4 text-cyan-300">
-                <Link href={`/projects/${slug}/demo`} className="font-semibold">Open live demo</Link>
-              </div>
-            </div>}
           </GlassCard>
         </Reveal>
       </div>

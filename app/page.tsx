@@ -218,7 +218,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Projects"
               title="Explore our work"
-              text="Browse project previews, read the details, or try an interactive demo."
+              text="Browse our project designs and see the details behind each one."
             />
           </Reveal>
           <div className="mt-10"><ProjectsShowcase items={projects} /></div>
@@ -273,7 +273,7 @@ export default function HomePage() {
                 <div className="text-sm uppercase tracking-[0.35em] text-cyan-300">What happens next</div>
                 <div className="mt-4 grid gap-4">
                   {[
-                    " Get newsletter for real case studies with measurable outcomes.",
+                    "Get project updates and delivery insights.",
                     " Founder, investor, and insights for deeper trust.",
                     " Take Part in Launching AI architecture and future systems to strengthen positioning.",
                     " Reduce complexity. Accelerate what matters.",
