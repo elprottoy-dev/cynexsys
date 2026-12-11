@@ -17,6 +17,7 @@ export default function ProductsPage() {
       title="Cynexsys products"
       description="Open a workspace for document search, task tracking, CSV profiling, or approval workflows."
     >
+      <Link href="/assistant" className="mb-8 inline-block rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-950">Open Cynexsys Assistant</Link>
       <div className="grid gap-6 md:grid-cols-2">
         {products.map((item, index) => (
           <Reveal key={item.slug} delay={index * 0.05}>
