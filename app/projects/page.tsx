@@ -13,7 +13,7 @@ export default function ProjectsPage() {
     <PageShell
       eyebrow="Projects"
       title="Cynexsys project portfolio"
-      description="Explore case studies and try interactive demos."
+      description="Explore our wide range of products."
     >
       <ProjectsShowcase items={projects} />
     </PageShell>
