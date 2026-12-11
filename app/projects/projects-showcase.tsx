@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { PortfolioBanner } from "@/components/portfolio-banner";
+import { PortfolioBanner, portfolioBannerFrame, portfolioCardClass } from "@/components/portfolio-banner";
 import Link from "next/link";
 import type { PortfolioProject } from "@/lib/site";
 import { demoRepository, projectDemos, projectWorkspaces } from "@/lib/project-demos";
@@ -44,47 +44,50 @@ export default function ProjectsShowcase({ items }: { items: PortfolioProject[] 
         </div>
       </Reveal>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
         {filtered.map((item, index) => (
           <Reveal key={item.slug} delay={index * 0.04}>
-            <GlassCard className="flex h-full flex-col p-7 md:p-8">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="text-xs uppercase tracking-[0.28em] text-cyan-300">{item.category}</div>
-                  <h2 className="mt-4 text-2xl font-black leading-tight">{item.title}</h2>
-                </div>
-                <span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-200">
-                  {projectDemos[item.slug] ? "Demo available" : item.status}
-                </span>
-              </div>
-
+            <GlassCard className={portfolioCardClass}>
               {item.artwork ? (
-                <Image {...item.artwork} sizes="(min-width: 1280px) 360px, (min-width: 768px) 45vw, 90vw" className="mt-5 h-auto w-full rounded-xl" />
+                <div className={portfolioBannerFrame} style={{ backgroundColor: "#053125" }}>
+                  <Image {...item.artwork} sizes="(min-width: 768px) 50vw, 100vw" className="h-full w-full object-contain" />
+                </div>
               ) : <PortfolioBanner slug={item.slug} title={item.title} />}
+              <div className="flex flex-1 flex-col p-5 sm:p-7">
+                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                  <div>
+                    <div className="text-xs uppercase tracking-[0.28em] text-cyan-300">{item.category}</div>
+                    <h2 className="mt-4 text-2xl font-black leading-tight">{item.title}</h2>
+                  </div>
+                  <span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-200">
+                    {projectDemos[item.slug] ? "Demo available" : item.status}
+                  </span>
+                </div>
 
-              <p className="mt-5 flex-1 leading-8 text-[color:var(--muted)]">{item.summary}</p>
+                <p className="mt-5 flex-1 leading-8 text-[color:var(--muted)]">{item.summary}</p>
 
-              <div className="mt-6 flex flex-wrap gap-2">
-                {item.stack.map((tech) => (
-                  <Pill key={tech}>{tech}</Pill>
-                ))}
-              </div>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {item.stack.map((tech) => (
+                    <Pill key={tech}>{tech}</Pill>
+                  ))}
+                </div>
 
-              <div className="mt-6 rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4">
-                <div className="text-xs uppercase tracking-[0.24em] text-cyan-300">What it solves</div>
-                <p className="mt-3 text-sm leading-7 text-[color:var(--muted)]">{item.challenge}</p>
-              </div>
+                <div className="mt-6 rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4">
+                  <div className="text-xs uppercase tracking-[0.24em] text-cyan-300">What it solves</div>
+                  <p className="mt-3 text-sm leading-7 text-[color:var(--muted)]">{item.challenge}</p>
+                </div>
 
-              <div className="mt-6 flex flex-wrap gap-4">
-                {projectWorkspaces[item.slug] && <Link href={`/projects/${item.slug}/workspace`} className="font-semibold text-cyan-300">{projectWorkspaces[item.slug]}</Link>}
-                {projectDemos[item.slug] && <>
-                  <Link href={`/projects/${item.slug}/demo`} className="font-semibold text-cyan-300">Live demo</Link>
-                  <a href={demoRepository} className="text-cyan-300">GitHub</a>
-                </>}
-                <Link href={`/projects/${item.slug}`} className="inline-flex items-center gap-2 text-cyan-300 transition hover:text-cyan-200">
-                  Open case study
-                  <span aria-hidden="true">→</span>
-                </Link>
+                <div className="mt-6 flex flex-wrap gap-4">
+                  {projectWorkspaces[item.slug] && <Link href={`/projects/${item.slug}/workspace`} className="font-semibold text-cyan-300">{projectWorkspaces[item.slug]}</Link>}
+                  {projectDemos[item.slug] && <>
+                    <Link href={`/projects/${item.slug}/demo`} className="font-semibold text-cyan-300">Live demo</Link>
+                    <a href={demoRepository} className="text-cyan-300">GitHub</a>
+                  </>}
+                  <Link href={`/projects/${item.slug}`} className="inline-flex items-center gap-2 text-cyan-300 transition hover:text-cyan-200">
+                    Open case study
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
               </div>
             </GlassCard>
           </Reveal>
