@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
@@ -31,6 +32,9 @@ const challenges = [
 export default function FounderPage() {
   return (
     <PageShell eyebrow="Founder" title={site.founder} description="The story behind Cynexsys IT, from a virtual office to a team building research and operational software.">
+      <figure className="mx-auto mb-8 max-w-3xl overflow-hidden rounded-2xl border border-[color:var(--line)]">
+        <Image src="/founder/prottoy-speaking.jpg" alt="Khaled Md Mehzabin Alam Prottoy speaking into a microphone beside a presentation screen." width={940} height={788} sizes="(max-width: 768px) 100vw, 768px" className="h-auto w-full" />
+      </figure>
       <article aria-labelledby="founding-story">
         <GlassCard className="p-6 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1fr_16rem] lg:gap-12">
