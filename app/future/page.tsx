@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, GlassCard, SectionHeading } from "@/components/ui";
+import { futureModules } from "@/lib/site";
 import { briefings } from "./briefings";
 
 const linkStyle = "font-semibold text-[color:var(--text)] underline decoration-cyan-500 underline-offset-4 hover:decoration-2";
@@ -20,6 +21,7 @@ export default function FuturePage() {
             title="What we’re exploring next"
             text="Research briefings on climate, energy, and digital services, with practical ideas Cynexsys IT could test in Bangladesh."
           />
+          <a href="#roadmap" className={`${linkStyle} mt-5 inline-block`}>Jump to the Cynexsys roadmap</a>
         </Container>
       </header>
 
@@ -64,6 +66,23 @@ export default function FuturePage() {
           <p className="mt-10 text-[color:var(--muted)]">
             Explore more reports and datasets in the <Link href="/research" className={linkStyle}>Cynexsys Research Library</Link>.
           </p>
+        </Container>
+      </section>
+
+      <section id="roadmap" aria-labelledby="roadmap-heading" className="scroll-mt-36 border-t border-[color:var(--line)] py-14 md:py-20">
+        <Container>
+          <h2 id="roadmap-heading" className="text-3xl font-black">Cynexsys roadmap</h2>
+          <p className="mt-3 max-w-3xl leading-7 text-[color:var(--muted)]">
+            Our long-term plans for AI, research tools, digital twins, and institutional software.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {futureModules.map(({ title, text }) => (
+              <GlassCard key={title} className="h-full p-6">
+                <h3 className="text-xl font-bold">{title}</h3>
+                <p className="mt-4 text-sm leading-7 text-[color:var(--muted)]">{text}</p>
+              </GlassCard>
+            ))}
+          </div>
         </Container>
       </section>
     </>
