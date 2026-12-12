@@ -1,13 +1,23 @@
 import { ProductShowcase } from "@/components/product-showcase";
 import ProjectsShowcase from "./projects/projects-showcase";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Brain, Building2, Cloud, Globe, Radar, Shield, Sparkles } from "lucide-react";
-import { Reveal, Float } from "@/components/animated";
+import { Reveal } from "@/components/animated";
 import { Container, CTAButtons, GlassCard, Pill, SectionHeading, StatCard } from "@/components/ui";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { futureModules, investorMetrics, projects, servicePillars, site, stats } from "@/lib/site";
+
+import styles from "./home-motion.module.css";
+
+const particles = [
+  [5, 12, 2, 14, 3.8], [13, 32, 3, -12, 4.4], [20, 18, 2, 11, 4.7],
+  [29, 42, 2, -14, 3.6], [37, 9, 3, 18, 4.5], [46, 28, 2, 15, 4.1],
+  [54, 14, 3, -16, 4.6], [62, 49, 2, 18, 3.9], [71, 21, 2, -13, 4.4],
+  [79, 34, 3, 14, 4.2], [88, 13, 2, -18, 4.7], [96, 40, 3, 12, 3.8],
+];
 
 export const metadata: Metadata = {
   title: "Home",
@@ -17,82 +27,93 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <section className="border-b border-[color:var(--line)] py-16 md:py-24">
+      <section className={`${styles.hero} border-b border-[color:var(--line)] py-16 md:py-24`}>
+        <div className={styles.particles} aria-hidden="true">
+          {particles.map(([left, start, size, drift, duration]) => (
+            <span key={left} style={{
+              "--left": `${left}%`,
+              "--start": `${start}%`,
+              "--size": `${size}px`,
+              "--drift": `${drift}px`,
+              "--duration": `${duration}s`,
+            } as CSSProperties} />
+          ))}
+        </div>
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-            <div>
-              <Reveal>
+            <div className={styles.intro}>
+              <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs uppercase tracking-[0.32em] text-cyan-200">
                   <Sparkles className="h-4 w-4" />
                   Future-ready Research, Software, and intelligence systems
                 </div>
-              </Reveal>
-              <Reveal delay={0.08}>
+              </div>
+              <div>
                 <h1 className="mt-7 max-w-5xl text-[2.8rem] font-black leading-[0.94] tracking-tight md:text-[5.4rem]">
                   Building digital systems that feel decades ahead and still work in the real world now.
                 </h1>
-              </Reveal>
-              <Reveal delay={0.16}>
+              </div>
+              <div>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-[color:var(--muted)] md:text-xl">
                   Cynexsys IT is a future-facing research and technology company. We build AI systems, Digital software, Websites, Research software, geospatial intelligence platforms, institutional dashboards, and long-horizon digital products for organizations that need both credibility and ambition.
                 </p>
-              </Reveal>
-              <Reveal delay={0.24}>
+              </div>
+              <div>
                 <CTAButtons />
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-cyan-300">
                   <Link href="#products" className="hover:underline">Product previews</Link>
                   <Link href="#projects" className="hover:underline">Project previews</Link>
                   <Link href="/services" className="hover:underline">Services and pricing</Link>
                 </div>
-              </Reveal>
+              </div>
               <div className="mt-12 grid gap-4 md:grid-cols-4">
-                {stats.map((item, index) => (
-                  <Reveal key={item.label} delay={index * 0.05}>
-                    <StatCard value={item.value} label={item.label} />
-                  </Reveal>
+                {stats.map((item) => (
+                  <StatCard key={item.label} value={item.value} label={item.label} />
                 ))}
               </div>
             </div>
 
-            <Float>
-              <GlassCard className="p-5 md:p-6">
-                <div className="grid gap-5 rounded-[1.5rem] border border-[color:var(--line)] bg-[color:var(--panel)] p-5">
-                  <div className="flex items-center justify-between gap-4 border-b border-[color:var(--line)] pb-4">
-                    <div>
-                      <div className="text-xs uppercase tracking-[0.35em] text-cyan-300">Command Surface</div>
-                      <div className="mt-2 text-2xl font-black md:text-3xl">Cynexsys Capability Matrix</div>
-                    </div>
-                    <div className="relative size-20 shrink-0 overflow-hidden rounded-xl border border-cyan-300/25 bg-black/40">
-                      <Image src="/icon.png" alt="Cynexsys logo" fill sizes="80px" className="object-contain" />
-                    </div>
-                  </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    {[
-                      [Brain, "AI Systems", "Assistants, retrieval, workflow agents, model routing"],
-                      [Globe, "Research Tech", "GIS, climate, social data, insight tools"],
-                      [Cloud, "Platform Engineering", "APIs, portals, data layers, admin systems"],
-                      [Shield, "Infrastructure", "Cloud, security, deployment, observability"],
-                    ].map(([Icon, title, desc]) => (
-                      <div key={title as string} className="rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4">
-                        <Icon className="h-5 w-5 text-cyan-300" />
-                        <div className="mt-3 font-semibold">{title as string}</div>
-                        <div className="mt-2 text-sm leading-6 text-[color:var(--muted)]">{desc as string}</div>
+            <div className={styles.panel}>
+              <div className={styles.panelInner}>
+                <GlassCard className="p-5 md:p-6">
+                  <div className="grid gap-5 rounded-[1.5rem] border border-[color:var(--line)] bg-[color:var(--panel)] p-5">
+                    <div className="flex items-center justify-between gap-4 border-b border-[color:var(--line)] pb-4">
+                      <div>
+                        <div className="text-xs uppercase tracking-[0.35em] text-cyan-300">Command Surface</div>
+                        <div className="mt-2 text-2xl font-black md:text-3xl">Cynexsys Capability Matrix</div>
                       </div>
-                    ))}
-                  </div>
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="rounded-2xl border border-cyan-300/20 bg-cyan-300/10 p-4">
-                      <div className="text-xs uppercase tracking-[0.28em] text-cyan-100/85">Core Module</div>
-                      <div className="mt-2 text-lg font-semibold">Software should increase intelligence, decision quality, and execution speed, not add complexity.</div>
+                      <div className="relative size-20 shrink-0 overflow-hidden rounded-xl border border-cyan-300/25 bg-black/40">
+                        <Image src="/icon.png" alt="Cynexsys logo" fill sizes="80px" className="object-contain" />
+                      </div>
                     </div>
-                    <div className="rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4">
-                      <div className="text-xs uppercase tracking-[0.28em] text-[color:var(--muted)]">Delivery model</div>
-                      <div className="mt-2 text-lg font-semibold">Research, engineer, deploy, evolve.</div>
+                    <div className={`${styles.capabilities} grid gap-4 sm:grid-cols-2`}>
+                      {[
+                        [Brain, "AI Systems", "Assistants, retrieval, workflow agents, model routing"],
+                        [Globe, "Research Tech", "GIS, climate, social data, insight tools"],
+                        [Cloud, "Platform Engineering", "APIs, portals, data layers, admin systems"],
+                        [Shield, "Infrastructure", "Cloud, security, deployment, observability"],
+                      ].map(([Icon, title, desc]) => (
+                        <div key={title as string} className="rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4">
+                          <Icon className="h-5 w-5 text-cyan-300" />
+                          <div className="mt-3 font-semibold">{title as string}</div>
+                          <div className="mt-2 text-sm leading-6 text-[color:var(--muted)]">{desc as string}</div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div className="rounded-2xl border border-cyan-300/20 bg-cyan-300/10 p-4">
+                        <div className="text-xs uppercase tracking-[0.28em] text-cyan-100/85">Core Module</div>
+                        <div className="mt-2 text-lg font-semibold">Software should increase intelligence, decision quality, and execution speed, not add complexity.</div>
+                      </div>
+                      <div className="rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4">
+                        <div className="text-xs uppercase tracking-[0.28em] text-[color:var(--muted)]">Delivery model</div>
+                        <div className="mt-2 text-lg font-semibold">Research, engineer, deploy, evolve.</div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </GlassCard>
-            </Float>
+                </GlassCard>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
