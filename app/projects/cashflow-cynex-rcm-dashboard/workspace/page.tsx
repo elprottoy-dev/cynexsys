@@ -35,6 +35,11 @@ export default async function CashFlowWorkspace({ searchParams }: { searchParams
     adjustment: sum.adjustment + claim.adjustment,
     denied: sum.denied + Number(claim.denied),
   }), { billed: 0, paid: 0, adjustment: 0, denied: 0 });
+  const unpaidClaims = selected
+    .filter((claim) => claim.billed - claim.adjustment > claim.paid)
+    .sort((first, second) =>
+      Number(second.denied) - Number(first.denied) || first.month.localeCompare(second.month),
+    );
   const collectible = totals.billed - totals.adjustment;
   const metrics = [
     ["Claims", String(selected.length)],
@@ -74,6 +79,35 @@ export default async function CashFlowWorkspace({ searchParams }: { searchParams
           ))}
         </dl>
       )}
+      <section className="mt-8" aria-labelledby="follow-up-heading">
+        <h2 id="follow-up-heading" className="text-xl font-semibold">Claims for follow-up</h2>
+        {unpaidClaims.length === 0 ? <p className="mt-3">No outstanding balances for these filters.</p> : (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left">
+              <caption className="mb-3 text-left text-sm text-[color:var(--muted)]">
+                Denied claims appear first. Within each status, older service months appear first.
+              </caption>
+              <thead>
+                <tr>
+                  {["Service month", "Payer", "Status", "Outstanding balance"].map((label) => (
+                    <th scope="col" key={label} className="p-3">{label}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {unpaidClaims.map((claim) => (
+                  <tr key={claims.indexOf(claim)} className="border-t border-[color:var(--line)]">
+                    <td className="p-3">{claim.month}</td>
+                    <td className="p-3">{claim.payer}</td>
+                    <td className="p-3">{claim.denied ? "Denied" : "Open balance"}</td>
+                    <td className="p-3 tabular-nums">{amount.format((claim.billed - claim.adjustment - claim.paid) / 100)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
       <p className="mt-6 text-sm text-[color:var(--muted)]">Amounts use the original fixture units. Net collection rate divides payments by billed amounts after adjustments.</p>
     </PageShell>
   );
