@@ -8,6 +8,12 @@ import { databaseKey, databaseUrl } from "./assistant-config";
 const categories = ["Food", "Transport", "Housing", "Other"];
 const currency = new Intl.NumberFormat("en-BD", { style: "currency", currency: "BDT" });
 type Expense = { id: string; description: string; amount: number; category: string; spent_on: string };
+const expenseColumns = "id,description,amount,category,spent_on";
+const csvText = (value: string) => {
+  const safeValue = /^[\s\u0000-\u001f]*[=+@-]|^[\t\r\n]/.test(value) ? "'" + value : value;
+  return '"' + safeValue.replaceAll('"', '""') + '"';
+};
+
 type ExpenseInsert = Omit<Expense, "id"> & { user_id: string };
 type Schema = {
   public: {
@@ -31,30 +37,49 @@ function Expenses({ db, userId }: { db: Database; userId: string }) {
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [revision, setRevision] = useState(0);
+  const [month, setMonth] = useState("");
+  const [category, setCategory] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       const expenses: Expense[] = [];
       const pageSize = 500;
-      for (let offset = 0; !controller.signal.aborted; offset += pageSize) {
-        const { data, error } = await db.from("spendox_expenses").select("id,description,amount,category,spent_on")
-          .eq("user_id", userId).order("spent_on", { ascending: false }).order("id")
-          .range(offset, offset + pageSize - 1).abortSignal(controller.signal);
+      let cursor: Expense | undefined;
+      while (!controller.signal.aborted) {
+        let query = db.from("spendox_expenses").select(expenseColumns)
+          .eq("user_id", userId).order("spent_on", { ascending: false }).order("id").limit(pageSize);
+        if (cursor) {
+          query = query.or(`spent_on.lt.${cursor.spent_on},and(spent_on.eq.${cursor.spent_on},id.gt.${cursor.id})`);
+        }
+        const { data, error } = await query.abortSignal(controller.signal);
         if (controller.signal.aborted) return;
         if (error) {
-          setMessage(error.message);
+          setLoadFailed(true);
+          setMessage("Could not load your expenses. Try refreshing the ledger.");
+          setLoading(false);
           return;
         }
+        if (!data.length) break;
         expenses.push(...data);
-        if (data.length < pageSize) break;
+        cursor = data[data.length - 1];
       }
+      if (controller.signal.aborted) return;
       setRows(expenses);
       setLoading(false);
     }
     void load();
     return () => controller.abort();
-  }, [db, userId]);
+  }, [db, userId, revision]);
+
+  function refresh() {
+    setLoading(true);
+    setLoadFailed(false);
+    setMessage("");
+    setRevision(value => value + 1);
+  }
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -74,7 +99,7 @@ function Expenses({ db, userId }: { db: Database; userId: string }) {
     setMessage("");
     const table = db.from("spendox_expenses");
     const query = editing ? table.update(values).eq("user_id", userId).eq("id", editing.id) : table.insert({ ...values, user_id: userId });
-    const { data: row, error } = await query.select("id,description,amount,category,spent_on").single();
+    const { data: row, error } = await query.select(expenseColumns).single();
     if (error) setMessage(error.message);
     else {
       setRows(current => [...current.filter(item => item.id !== row.id), row].sort((a, b) => b.spent_on.localeCompare(a.spent_on) || a.id.localeCompare(b.id)));
@@ -97,14 +122,39 @@ function Expenses({ db, userId }: { db: Database; userId: string }) {
     setBusy(false);
   }
 
+  const visibleRows = rows.filter(row =>
+    (!month || row.spent_on.slice(0, 7) === month) && (!category || row.category === category),
+  );
+
   function total(category?: string) {
-    return currency.format(rows.reduce((sum, row) => sum + (!category || row.category === category ? Math.round(row.amount * 100) : 0), 0) / 100);
+    const cents = visibleRows.reduce((sum, row) =>
+      sum + (!category || row.category === category ? Math.round(row.amount * 100) : 0), 0);
+    return currency.format(cents / 100);
+  }
+
+  function downloadReport() {
+    const lines = [
+      "Date,Description,Category,Amount (BDT)",
+      ...visibleRows.map(row =>
+        [row.spent_on, csvText(row.description), csvText(row.category), row.amount.toFixed(2)].join(",")),
+    ];
+    const url = URL.createObjectURL(new Blob(["\uFEFF", lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = month ? `spendox-${month}.csv` : "spendox-expenses.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return <div className="grid gap-5">
     {message && <Result>{message}</Result>}
-    {loading && !message && <p>Loading expenses…</p>}
-    {!loading && <>
+    {loading && <p role="status">Loading expenses…</p>}
+    {!loading && <button type="button" className={button + " justify-self-start"} disabled={busy} onClick={refresh}>
+      {loadFailed ? "Retry loading expenses" : "Refresh ledger"}
+    </button>}
+    {!loading && !loadFailed && <>
       <form key={editing?.id ?? "new"} onSubmit={save} className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Field label="Description"><input className={input} name="description" maxLength={80} defaultValue={editing?.description} required /></Field>
         <Field label="Category"><select className={input} name="category" defaultValue={editing?.category}>{categories.map(category => <option key={category}>{category}</option>)}</select></Field>
@@ -113,12 +163,24 @@ function Expenses({ db, userId }: { db: Database; userId: string }) {
         <button className={button} disabled={busy}>{editing ? "Save changes" : "Add expense"}</button>
         {editing && <button type="button" disabled={busy} onClick={() => setEditing(null)}>Cancel edit</button>}
       </form>
+      <div className="grid items-end gap-3 sm:grid-cols-3">
+        <Field label="Reporting month"><input className={input} type="month" value={month} onChange={event => setMonth(event.target.value)} /></Field>
+        <Field label="Reporting category"><select className={input} value={category} onChange={event => setCategory(event.target.value)}>
+          <option value="">All categories</option>
+          {categories.map(option => <option key={option}>{option}</option>)}
+        </select></Field>
+        <button type="button" className={button} disabled={!visibleRows.length || busy} onClick={downloadReport}>Download CSV</button>
+        {(month || category) && <button type="button" className="justify-self-start underline" onClick={() => {
+          setMonth("");
+          setCategory("");
+        }}>Clear report filters</button>}
+      </div>
       <Result><strong>Total {total()}</strong><ul className="mt-2 grid gap-2 sm:grid-cols-2">
         {categories.map(category => <li key={category}>{category} · {total(category)}</li>)}
       </ul></Result>
-      {rows.length === 0 && <p>Add an expense to start tracking your spending.</p>}
+      {visibleRows.length === 0 && <p>{rows.length ? "No expenses match these filters." : "Add an expense to start tracking your spending."}</p>}
       <ul className="grid gap-2">
-        {rows.map(row => <li key={row.id} className="flex flex-wrap items-center gap-4 border-b border-[color:var(--line)] pb-2">
+        {visibleRows.map(row => <li key={row.id} className="flex flex-wrap items-center gap-4 border-b border-[color:var(--line)] pb-2">
           <span className="flex-1">{row.spent_on} · {row.description} · {row.category} · {currency.format(row.amount)}</span>
           <button className="text-cyan-400" disabled={busy} onClick={() => setEditing(row)} aria-label={`Edit ${row.description}`}>Edit</button>
           <button className="text-cyan-400" disabled={busy} onClick={() => void remove(row)} aria-label={`Delete ${row.description}`}>Delete</button>
