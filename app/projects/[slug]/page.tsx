@@ -10,6 +10,11 @@ import { GlassCard, Pill } from "@/components/ui";
 import { Reveal } from "@/components/animated";
 import { projects } from "@/lib/site";
 
+const productionUrls: Readonly<Partial<Record<string, string>>> = {
+  clima: "https://clima-womens-health.vercel.app",
+  spendox: "https://cynexsys-spendox.vercel.app",
+};
+
 export async function generateStaticParams() {
   return projects.map((item) => ({ slug: item.slug }));
 }
@@ -28,6 +33,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const { slug } = await params;
   const item = projects.find((entry) => entry.slug === slug);
   if (!item) notFound();
+  const productionUrl = productionUrls[slug];
 
   return (
     <PageShell eyebrow="Project details" title={item.title} description={item.summary}>
@@ -57,6 +63,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               >
                 Let’s discuss this project
               </Link>
+              {productionUrl && (
+                <a href={productionUrl} className="rounded-full bg-cyan-300 px-3 py-1 text-xs font-semibold text-slate-950 hover:underline">
+                  Open {item.title}
+                </a>
+              )}
               <Pill>{item.category}</Pill>
             </div>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
