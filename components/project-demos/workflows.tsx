@@ -59,21 +59,21 @@ export function Ledger({ revenue = false }: { revenue?: boolean }) {
 }
 
 export function Hospital() {
-  const [patients, update] = useLocalRows<{ id: string; visit: string; paid: boolean }>("medicore-demo");
-  const [stock, setStock] = useState(20);
+  const [patients, update] = useLocalRows<{ id: string; visit: string; paid: boolean; suppliesIssued?: number }>("medicore-demo");
+  const stock = 20 - patients.reduce((total, patient) => total + (patient.suppliesIssued ?? 0), 0);
   return <div className="grid gap-5">
     <Result>{patients.length} sample encounters · {patients.filter(patient => patient.paid).length} bills paid · {stock} sample supplies in stock</Result>
-    <form className="grid gap-3 sm:grid-cols-3 sm:items-end" onSubmit={event => {
+    <form className="grid gap-3 sm:grid-cols-2 sm:items-end" onSubmit={event => {
       event.preventDefault();
       const visit = String(new FormData(event.currentTarget).get("visit"));
       update([...patients, { id: crypto.randomUUID().slice(0, 8), visit, paid: false }]);
     }}>
       <Field label="Encounter type"><select className={input} name="visit"><option>Outpatient</option><option>Follow-up</option><option>Lab visit</option></select></Field>
       <button className={button}>Register sample encounter</button>
-      <button className={button} type="button" disabled={stock === 0} onClick={() => setStock(stock - 1)}>Issue one supply</button>
     </form>
     <ul className="grid gap-2">{patients.map(patient => <li key={patient.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--line)] pb-2">
-      <span>{patient.id} · {patient.visit} · ৳500</span>
+      <span>{patient.id} · {patient.visit} · ৳500 · {patient.suppliesIssued ?? 0} supplies issued</span>
+      <button className={button} disabled={stock <= 0} aria-label={`Issue one supply for ${patient.id}`} onClick={() => update(patients.map(entry => entry.id === patient.id ? { ...entry, suppliesIssued: (entry.suppliesIssued ?? 0) + 1 } : entry))}>Issue one supply</button>
       <button className={button} disabled={patient.paid} onClick={() => update(patients.map(entry => entry.id === patient.id ? { ...entry, paid: true } : entry))}>{patient.paid ? "Paid" : "Mark paid"}</button>
     </li>)}</ul>
   </div>;
