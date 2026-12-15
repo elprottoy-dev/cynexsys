@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { button, Field, input, Result } from "@/components/project-demos/workflows";
-import { lessons, planFeedings, type Feeding } from "@/lib/learning-feeding";
+import { gradeAssessment, lessons, planFeedings, type Feeding } from "@/lib/learning-feeding";
 import { download } from "./engine";
 
 const completionKey = "eduverse-renewable-energy-basics-v1";
@@ -30,7 +30,7 @@ export function LearningWorkspace() {
     <form className="grid max-w-2xl gap-4" onSubmit={event => {
       event.preventDefault();
       const answers = new FormData(event.currentTarget);
-      const correct = lessons.filter((lesson, index) => answers.get(String(index)) === String(lesson.answer)).length;
+      const correct = gradeAssessment(answers);
       setScore(correct);
       if (correct === lessons.length) {
         setPassed(true);

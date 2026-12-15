@@ -22,6 +22,10 @@ export const lessons = [
   },
 ];
 
+export function gradeAssessment(answers: FormData) {
+  return lessons.filter((lesson, index) => answers.get(String(index)) === String(lesson.answer)).length;
+}
+
 export type Feeding = { time: string; grams: number };
 
 export function planFeedings(dailyGrams: number, times: string[]) {
