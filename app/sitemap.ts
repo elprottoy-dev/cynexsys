@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
-import { navItems, secondaryNav, site } from "@/lib/site";
+import { products } from "@/lib/products";
+import { navItems, projects, secondaryNav, site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const ecommerce = "/services/ecommerce";
-  const paths = [...navItems, ...secondaryNav].map(({ href }) => href);
-  paths.push(ecommerce);
-  return paths.map((path) => ({
-    url: `${site.url}${path}`,
-    lastModified: new Date(),
-  }));
+  const paths = new Set([
+    ...[...navItems, ...secondaryNav].map(({ href }) => href),
+    "/services/ecommerce",
+    ...products.map(({ slug }) => `/products/${slug}`),
+    ...projects.map(({ slug }) => `/projects/${slug}`),
+  ]);
+
+  return Array.from(paths, (path) => ({ url: new URL(path, site.url).href }));
 }
