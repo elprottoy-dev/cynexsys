@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page-shell";
-import { Hospital } from "@/components/project-demos/workflows";
+import { MediCore } from "@/cynexsys-platform/medicore";
 import { GlassCard } from "@/components/ui";
 
-export const metadata: Metadata = { title: "MediCore Suite Practice Workspace" };
+export const metadata: Metadata = { title: "MediCore Suite · Clinic Workspace" };
 
 export default function MediCoreWorkspace() {
   return (
     <PageShell
       eyebrow="Hospital operations"
       title="MediCore Suite"
-      description="Register synthetic encounters, record sample bill payments, and issue supplies. This workspace stores practice records in this browser."
+      description="Sign in with your clinic account to test patient registration, encounters, billing, and inventory using synthetic records."
     >
-      <GlassCard className="p-6 md:p-8"><Hospital /></GlassCard>
+      <GlassCard className="p-6 md:p-8"><MediCore /></GlassCard>
     </PageShell>
   );
 }
