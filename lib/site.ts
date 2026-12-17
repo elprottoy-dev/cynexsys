@@ -39,7 +39,7 @@ export const secondaryNav = [
 ];
 
 export const stats = [
-  { value: "16+", label: " Deployed commercial Digital Systems Worldwide" },
+  { value: "20+", label: "Projects in the Cynexsys IT portfolio" },
   { value: "10", label: "Strategic future system layers already implemented" },
   { value: "20+", label: "Capability domains spanning AI, software, cloud, geospatial systems, and institutional transformation" },
   { value: "3", label: "Growth engines: services, platforms, and future infrastructure products" },
@@ -157,6 +157,30 @@ export type PortfolioProject = {
 };
 
 export const projects: PortfolioProject[] = [
+  {
+    slug: "koposia",
+    title: "Koposia",
+    category: "Web & Platforms",
+    status: "In progress",
+    summary: "A Bangla and English plant marketplace and gardening services platform for Bangladesh.",
+    challenge: "Plant buyers need a way to find nurseries and book gardening services, while nurseries need a channel for retail and wholesale enquiries.",
+    solution: "The project brings together plant discovery, nursery listings, seller onboarding, and gardening service enquiries.",
+    role: "Marketplace design and development by Cynexsys IT.",
+    outcomes: ["Bilingual storefront design", "Seller onboarding and nursery listings", "Gardening and wholesale enquiry flows"],
+    stack: ["E-commerce", "Marketplace", "Bilingual UX"],
+  },
+  {
+    slug: "agunlabs",
+    title: "Agunlabs",
+    category: "Web & Platforms",
+    status: "In progress",
+    summary: "A storefront for automation software and digital products, with prices in USD.",
+    challenge: "Customers need to see what each automation does, what it costs, and how to contact the seller.",
+    solution: "The storefront organizes automation products by use case and provides space for Telegram contact and checkout options.",
+    role: "Storefront design and development by Cynexsys IT.",
+    outcomes: ["Automation product catalogue", "USD pricing", "Contact and payment options pending merchant setup"],
+    stack: ["E-commerce", "Digital Products", "Responsive Web Design"],
+  },
   {
     slug: "shikor-and-shoal",
     title: "Shikor & Shoal",
