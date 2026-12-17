@@ -13,6 +13,8 @@ import { projects } from "@/lib/site";
 const productionUrls: Readonly<Partial<Record<string, string>>> = {
   clima: "https://clima-womens-health.vercel.app",
   spendox: "https://cynexsys-spendox.vercel.app",
+  snowtech: "https://cynexsys-snowtech.vercel.app",
+  solarfield: "https://cynexsys-solarfield.vercel.app",
 };
 
 export async function generateStaticParams() {
