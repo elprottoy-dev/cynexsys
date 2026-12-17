@@ -3,6 +3,6 @@ export const projectWorkspaces: Partial<Record<string, string>> = {
   "aquasmart-feeder": "Open feeding schedule planner",
   spendox: "Expense tracker",
   "eduverse-portal": "Open Renewable Energy Basics",
-  "medicore-suite": "Open practice workspace",
+  "medicore-suite": "Open clinic workspace",
   "cashflow-cynex-rcm-dashboard": "Revenue cycle dashboard",
 };
