@@ -11,9 +11,9 @@ const capabilities = [
 ];
 
 const workstreams = [
-  ["01", "Engineering & integration", "Product requirements, system integration, documentation and design reviews."],
-  ["02", "Local assembly", "Repeatable assembly workflows, supplier coordination and traceable components."],
-  ["03", "Quality assurance", "Incoming inspection, configuration records, acceptance checklists and controlled testing."],
+  ["01", "Engineering & integration", "Design reusable modules, integrate commercially available components and maintain clear product documentation."],
+  ["02", "Local assembly", "Build small batches in-house; outsource non-core cutting, printing and fabrication to vetted local suppliers."],
+  ["03", "Quality assurance", "Use affordable test equipment, repeatable checklists, component traceability and safe, authorised test procedures."],
   ["04", "Training & lifecycle", "Operator familiarisation, maintenance planning and after-sales support."],
 ];
 
@@ -45,7 +45,7 @@ export default function AerospacePage() {
               Building Bangladesh’s next generation of aviation capability.
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-[color:var(--muted)] md:text-xl">
-              Cynexsys Aerospace is a proposed Bangladesh-based aviation technology initiative focused on local UAV engineering, responsible civilian applications, technology development and practical aerial data systems.
+              Cynexsys Aerospace is a lean, Bangladesh-first aviation technology initiative. We aim to develop affordable modular UAV platforms and practical aerial data systems through local engineering, smart integration and a scalable partner-led production network.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact?subject=Aerospace%20enquiry" className="inline-flex items-center gap-2 rounded-2xl bg-cyan-300 px-6 py-3.5 font-bold text-slate-950 transition hover:bg-cyan-200">
@@ -99,13 +99,13 @@ export default function AerospacePage() {
       <section className="border-b border-[color:var(--line)] py-16 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 md:px-6 lg:grid-cols-[.7fr_1.3fr] lg:items-end">
           <div><p className="text-xs font-bold uppercase tracking-[.3em] text-cyan-300">Our direction</p><h2 className="mt-4 text-3xl font-black md:text-4xl">Local capability.<br />Real-world utility.</h2></div>
-          <p className="max-w-3xl text-lg leading-8 text-[color:var(--muted)]">Developed for Bangladesh’s needs: begin with a lean local engineering team, build partnerships with Bangladeshi suppliers and institutions, and scale through validated products, documented quality processes and demonstrated customer demand. The initiative may explore eligible opportunities with Bangladesh Air Force, Border Guard Bangladesh (BGB), disaster-management agencies, local government, universities and commercial operators. No government contract, endorsement, certification or operational capability is claimed unless formally achieved.</p>
+          <p className="max-w-3xl text-lg leading-8 text-[color:var(--muted)]">Built to keep costs low: start with a 2–3-person core team, a compact workshop and a small number of validated civilian products. Use off-the-shelf components where appropriate, open engineering tools, local suppliers and outsourced specialist fabrication. Keep core system integration, software, configuration control and quality assurance in-house. Scale equipment, staff and production only when customer demand is proven. Potential institutional markets include Bangladesh Air Force, Border Guard Bangladesh (BGB), disaster-management agencies, universities and commercial operators; no contract, endorsement or certification is implied.</p>
         </div>
       </section>
 
       <section id="capabilities" className="scroll-mt-28 py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-5 md:px-6">
-          <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.3em] text-cyan-300">Capability areas</p><h2 className="mt-4 text-4xl font-black md:text-5xl">Aviation technology for Bangladesh’s real-world needs.</h2><p className="mt-5 text-lg leading-8 text-[color:var(--muted)]">Designed around Bangladesh’s civilian, scientific, industrial and public-interest priorities, including infrastructure inspection, agriculture, flood and coastal assessment, and research.</p></div>
+          <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.3em] text-cyan-300">Capability areas</p><h2 className="mt-4 text-4xl font-black md:text-5xl">Affordable, modular aerial technology for Bangladesh.</h2><p className="mt-5 text-lg leading-8 text-[color:var(--muted)]">Start with practical civilian use cases: mapping, agriculture, infrastructure inspection, environmental research and flood or coastal assessment. Reuse common modules and service processes to avoid expensive one-off builds.</p></div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {capabilities.map(({icon: Icon,title,text}) => <article key={title} className="group rounded-3xl border border-[color:var(--line)] bg-[color:var(--panel)] p-6 transition hover:-translate-y-1 hover:border-cyan-300/30"><div className="inline-flex rounded-2xl border border-cyan-300/20 bg-cyan-300/10 p-3 text-cyan-300"><Icon className="h-6 w-6" /></div><h3 className="mt-6 text-xl font-bold">{title}</h3><p className="mt-3 text-sm leading-7 text-[color:var(--muted)]">{text}</p></article>)}
           </div>
@@ -114,7 +114,7 @@ export default function AerospacePage() {
 
       <section className="border-y border-[color:var(--line)] bg-[color:var(--panel)]/50 py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-6 lg:grid-cols-[.85fr_1.15fr]">
-          <div><p className="text-xs font-bold uppercase tracking-[.3em] text-cyan-300">How we build</p><h2 className="mt-4 text-4xl font-black md:text-5xl">Start with three people. Build local production capability.</h2><p className="mt-5 leading-8 text-[color:var(--muted)]">The proposed 2027 model starts with a 2–3-person team and a compact engineering and assembly workshop, then grows through local supplier development, quality assurance, maintenance services and institutional partnerships.</p><div className="mt-8 flex items-center gap-3 rounded-2xl border border-cyan-300/20 bg-cyan-300/5 p-4"><Factory className="h-7 w-7 shrink-0 text-cyan-300" /><p className="text-sm leading-6 text-[color:var(--muted)]">Bangladesh-first operating model: local engineering, partner-led specialist fabrication, in-house integration and traceable quality records.</p></div></div>
+          <div><p className="text-xs font-bold uppercase tracking-[.3em] text-cyan-300">How we build</p><h2 className="mt-4 text-4xl font-black md:text-5xl">Start lean. Standardise. Scale when orders arrive.</h2><p className="mt-5 leading-8 text-[color:var(--muted)]">The proposed 2027 model avoids a large factory at the beginning. A 2–3-person team works from a compact engineering lab, assembles small batches, validates each product and uses local partner workshops for non-core fabrication. Add production stations and staff only against a credible order pipeline.</p><div className="mt-8 flex items-center gap-3 rounded-2xl border border-cyan-300/20 bg-cyan-300/5 p-4"><Factory className="h-7 w-7 shrink-0 text-cyan-300" /><p className="text-sm leading-6 text-[color:var(--muted)]">Low-overhead operating model: compact lab, modular designs, local sourcing where practical, partner-led fabrication, in-house integration and documented quality checks.</p></div></div>
           <div className="grid gap-4 sm:grid-cols-2">{workstreams.map(([n,title,text]) => <article key={n} className="rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] p-6"><p className="text-sm font-black tracking-[.2em] text-cyan-300">{n}</p><h3 className="mt-4 text-xl font-bold">{title}</h3><p className="mt-3 text-sm leading-7 text-[color:var(--muted)]">{text}</p></article>)}</div>
         </div>
       </section>
@@ -130,7 +130,7 @@ export default function AerospacePage() {
         <div className="mx-auto max-w-7xl px-5 md:px-6">
           <div className="relative overflow-hidden rounded-[2rem] border border-cyan-300/20 bg-slate-950 p-8 md:p-14">
             <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full bg-cyan-400/15 blur-[90px]" />
-            <div className="relative max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.3em] text-cyan-300">Build with Cynexsys</p><h2 className="mt-4 text-4xl font-black text-white md:text-5xl">Let’s build Bangladesh’s aviation technology capacity.</h2><p className="mt-5 leading-8 text-slate-300">For Bangladeshi research institutions, industrial customers, engineering partners and eligible public-sector procurement enquiries, contact the Cynexsys team.</p><Link href="/contact?subject=Aerospace%20partnership" className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-cyan-300 px-6 py-3.5 font-bold text-slate-950 transition hover:bg-cyan-200">Contact Cynexsys <ArrowUpRight className="h-4 w-4" /></Link><p className="mt-5 text-xs text-slate-400">Cynexsys Aerospace is a proposed business division. Product availability, approvals and partnerships are subject to validation and formal agreements.</p></div>
+            <div className="relative max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.3em] text-cyan-300">Build with Cynexsys</p><h2 className="mt-4 text-4xl font-black text-white md:text-5xl">Build smarter aviation technology — with a lean Bangladesh team.</h2><p className="mt-5 leading-8 text-slate-300">For Bangladeshi research institutions, industrial customers, local fabrication partners and eligible public-sector procurement enquiries, contact the Cynexsys team.</p><Link href="/contact?subject=Aerospace%20partnership" className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-cyan-300 px-6 py-3.5 font-bold text-slate-950 transition hover:bg-cyan-200">Contact Cynexsys <ArrowUpRight className="h-4 w-4" /></Link><p className="mt-5 text-xs text-slate-400">Cynexsys Aerospace is a proposed business division. Product availability, approvals and partnerships are subject to validation and formal agreements.</p></div>
           </div>
         </div>
       </section>
