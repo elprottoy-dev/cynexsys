@@ -20,6 +20,7 @@ export const navItems = [
   { href: "/research", label: "Research" },
   { href: "/products", label: "Products" },
   { href: "/projects", label: "Projects" },
+  { href: "/aerospace", label: "Aerospace" },
   { href: "/framework", label: "Framework" },
   { href: "/future", label: "Future" },
   { href: "/contact", label: "Contact" },
