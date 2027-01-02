@@ -1,57 +1,34 @@
-# Cynexsys IT
+# Cynexsys | IT & Aerospace
 
-Production ready multi page Next.js website for Cynexsys IT.
+Official company website for Cynexsys, founded in 2019.
 
-## Pages
+## Company structure
+- **Cynexsys IT** — software engineering, applied intelligence, research platforms, geospatial systems, institutional dashboards, and digital infrastructure.
+- **Cynexsys Aerospace** — emerging aerospace and autonomous-systems R&D focused on UAV concepts, embedded systems, payload integration, and aerial data applications.
+
+## Website
 - Home
 - About
 - Services
 - Research
+- Cynexsys Aerospace
 - Products
-- Product detail pages
-- Projects
-- Project detail pages
-- Framework
-- Future
+- Projects and project detail pages
+- Framework and future roadmap
 - Contact
-- Founder
-- Insights
-- Investors
-- Downloads
-- AI Architecture
-- Digital Twin Lab
-- Research OS
-- Trust Layer
-- Moat
-- Global Expansion
 
-## Features
-- shared header and footer across every page
-- day and night mode toggle
-- mobile friendly menu
-- animated sections
-- investor style future roadmap
-- inquiry funnel and newsletter waitlist
-- favicon, apple icon, open graph image, sitemap, robots, manifest
+## Project portfolio
+The company project catalogue is maintained centrally in `lib/site.ts`. Personal portfolio project links should refer to the same project slugs and statuses.
 
 ## Development
 ```bash
 npm install
 npm run dev
+npm run build
 ```
 
 ## Environment variables
-Copy `.env.example` to `.env.local` and set:
+Copy `.env.example` to `.env.local` and configure the variables documented there.
 
-- SMTP_HOST
-- SMTP_PORT
-- SMTP_USER
-- SMTP_PASS
-- CONTACT_EMAIL
-
-## SpendoX
-
-Apply `cynexsys-platform/database/spendox.sql` in the Supabase project identified in
-`cynexsys-platform/assistant-config.ts`. Set `NEXT_PUBLIC_CYNEXSYS_DATABASE_KEY` to
-that project's publishable key and allow the deployed
-`/projects/spendox/workspace` URL in Supabase Auth's redirect list for email confirmation.
+## Copyright
+© 2027 Cynexsys. All rights reserved.
