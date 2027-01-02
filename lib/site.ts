@@ -459,6 +459,19 @@ export const projects: PortfolioProject[] = [
     outcomes: ["Identity-aware access workflow", "Web-based management interface", "Computer vision-assisted monitoring"],
     stack: ["Python", "OpenCV", "Django", "React"],
   }
+
+  {
+    slug: "cynexsys-aerospace",
+    title: "Cynexsys Aerospace",
+    category: "Aerospace & Autonomous Systems",
+    status: "Ongoing",
+    summary: "An emerging research and development initiative focused on affordable UAV concepts, embedded systems, payload integration, and aerial data applications for Bangladesh.",
+    challenge: "Develop practical and cost-conscious aerial technology capabilities for local research, environmental monitoring, agriculture, mapping, and field applications.",
+    solution: "Developing the engineering foundation through UAV concept research, Raspberry Pi and microcontroller-based embedded systems, sensor integration, prototyping, and safety-led testing.",
+    role: "Research and development initiative by Cynexsys IT, bringing together embedded engineering, software, and applied research.",
+    outcomes: ["UAV concept and platform research", "Embedded systems and sensor integration development", "Aerial mapping and environmental application exploration", "Prototype testing and validation roadmap"],
+    stack: ["UAV R&D", "Raspberry Pi", "Arduino", "Embedded Systems", "Sensors", "GIS"]
+  },
 ];
 
 export const frameworkLetters = [
