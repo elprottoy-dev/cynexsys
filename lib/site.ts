@@ -39,7 +39,7 @@ export const secondaryNav = [
 ];
 
 export const stats = [
-  { value: "27", label: "Projects listed in the Cynexsys portfolio" },
+  { value: "23", label: "Projects listed in the Cynexsys portfolio" },
   { value: "4", label: "Core platform concepts in the product portfolio" },
   { value: "20+", label: "Capability domains spanning AI, software, cloud, geospatial systems, and institutional transformation" },
   { value: "3", label: "Growth engines: services, platforms, and future infrastructure products" },
@@ -461,7 +461,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "cynexsys-aerospace",
     title: "Cynexsys Aerospace",
-    category: "Aerospace & Autonomous Systems",
+    category: "IoT & Hardware",
     status: "Ongoing",
     summary: "An emerging research and development initiative focused on affordable UAV concepts, embedded systems, payload integration, and aerial data applications for Bangladesh.",
     challenge: "Develop practical and cost-conscious aerial technology capabilities for local research, environmental monitoring, agriculture, mapping, and field applications.",
