@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Cynexsys IT",
+    name: "Cynexsys | IT & Aerospace",
     short_name: "Cynexsys",
-    description: "AI systems, research software, geospatial intelligence, and future ready digital infrastructure.",
+    description: "Software, research, applied intelligence, geospatial systems, and emerging aerospace engineering.",
     start_url: "/",
     display: "standalone",
     background_color: "#030711",
