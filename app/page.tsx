@@ -118,6 +118,35 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <section id="aerospace" className="border-y border-[color:var(--line)] py-16 md:py-24">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              eyebrow="Cynexsys Aerospace"
+              title="Practical aerospace engineering, built through research and responsible prototyping."
+              text="Cynexsys Aerospace is the emerging aerospace and autonomous-systems R&D vertical of Cynexsys. Its focus includes affordable UAV concepts, embedded electronics, payload integration, and aerial data applications for Bangladesh."
+            />
+          </Reveal>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {[
+              ["UAV systems", "Concept development and prototyping for compact, maintainable unmanned aircraft."],
+              ["Embedded engineering", "Raspberry Pi, Arduino, GPIO, sensors, control electronics, and edge computing."],
+              ["Aerial intelligence", "Potential applications in mapping, agriculture, environmental monitoring, infrastructure inspection, and disaster-response data."],
+              ["Responsible testing", "Ground testing, documentation, operator training, and development aligned with applicable aviation requirements."],
+            ].map(([title, description]) => (
+              <Reveal key={title}>
+                <GlassCard className="h-full p-6">
+                  <div className="text-lg font-bold">{title}</div>
+                  <p className="mt-4 text-sm leading-7 text-[color:var(--muted)]">{description}</p>
+                </GlassCard>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-7 text-sm text-[color:var(--muted)]">Research and prototype development only; no claim is made here of aircraft certification or operational flight approval.</p>
+          <Link href="/aerospace" className="mt-5 inline-flex items-center gap-2 text-cyan-300">Explore Cynexsys Aerospace <ArrowRight className="h-4 w-4" /></Link>
+        </Container>
+      </section>
+
       <section className="py-16 md:py-24">
         <Container>
           <Reveal>
