@@ -175,7 +175,7 @@ export default function HomePage() {
             <Reveal delay={0.08}>
               <GlassCard className="p-8">
                 <div className="text-sm uppercase tracking-[0.32em] text-cyan-300">What we do</div>
-                <h3 className="mt-4 text-3xl font-black"> Tech Industry Is Changing Every Second, Every Minute, Every Hour, Every Day.Build systems that can serve today and evolve into products tomorrow.</h3>
+                <h3 className="mt-4 text-3xl font-black">Technology changes every day. Build systems that serve today and evolve into products tomorrow.</h3>
                 <p className="mt-5 leading-8 text-[color:var(--muted)]">
                   We design AI systems, research platforms, cloud software, institutional dashboards, reporting engines, and digital transformation layers. The current service model funds a larger ambition: platform modules, reusable products, and future infrastructure systems such as SYNAPSE, OMNIA, NEXGRID, and AUTOFORGE.
                 </p>
