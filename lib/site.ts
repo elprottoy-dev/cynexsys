@@ -10,7 +10,7 @@ export const site = {
     "Level 1, Suite#4,  1024 Ann Street, Fortitude Valley QLD 4006",
   ],
   description:
-    "Cynexsys IT designs AI systems, research software, geospatial intelligence platforms, institutional dashboards, and future ready digital infrastructure for organizations, labs, NGOs, and growth stage ventures.",
+    "Cynexsys is a technology and research venture founded in 2019. Cynexsys IT develops software, applied intelligence, research platforms, geospatial systems, and digital infrastructure. Cynexsys Aerospace is its emerging UAV, embedded engineering, and autonomous-systems R&D vertical.",
 };
 
 export const navItems = [
@@ -18,6 +18,7 @@ export const navItems = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/research", label: "Research" },
+  { href: "/aerospace", label: "Cynexsys Aerospace" },
   { href: "/products", label: "Products" },
   { href: "/projects", label: "Projects" },
   { href: "/framework", label: "Framework" },
@@ -60,6 +61,11 @@ export const servicePillars = [
     title: "Cloud Platforms and Infrastructure",
     text: "Production-grade frontend, backend, and cloud architecture using current tools that are fast, scalable, and maintainable.",
     points: ["Next.js", "FastAPI", "Docker", "Cloud deployment"],
+  },
+  {
+    title: "Aerospace and Autonomous Systems R&D",
+    text: "Early-stage engineering and applied research for affordable UAV concepts, embedded systems, payload integration, aerial data collection, and field-ready prototypes. Development is approached with safety, testing, and applicable aviation rules in view.",
+    points: ["UAV concept development", "Embedded systems and avionics prototyping", "Sensor and payload integration", "Aerial mapping and inspection workflows"],
   },
   {
     title: "Institutional Digital Transformation",
