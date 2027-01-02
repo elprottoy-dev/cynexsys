@@ -40,8 +40,8 @@ export const secondaryNav = [
 ];
 
 export const stats = [
-  { value: "20+", label: "Projects in the Cynexsys IT portfolio" },
-  { value: "10", label: "Strategic future system layers already implemented" },
+  { value: "22", label: "Projects listed in the Cynexsys portfolio" },
+  { value: "4", label: "Core platform concepts in the product portfolio" },
   { value: "20+", label: "Capability domains spanning AI, software, cloud, geospatial systems, and institutional transformation" },
   { value: "3", label: "Growth engines: services, platforms, and future infrastructure products" },
 ];
