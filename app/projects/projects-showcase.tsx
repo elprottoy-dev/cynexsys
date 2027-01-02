@@ -71,7 +71,7 @@ export default function ProjectsShowcase({ items }: { items: PortfolioProject[] 
                     Let’s discuss this project
                   </Link>
                 </div>
-                <h2 className="mt-3 text-2xl font-black leading-tight">{item.title}</h2>
+                <div className="mt-3 flex flex-wrap items-center gap-3"><h2 className="text-2xl font-black leading-tight">{item.title}</h2>{item.slug === "cynexsys-aerospace" && <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1 text-xs font-semibold text-amber-200">Ongoing</span>}</div>
 
                 <p className="mt-5 flex-1 leading-8 text-[color:var(--muted)]">{item.summary}</p>
 
