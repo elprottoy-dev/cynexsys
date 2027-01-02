@@ -458,8 +458,7 @@ export const projects: PortfolioProject[] = [
     role: "Computer vision solution design, admin workflow architecture, access flow planning, and implementation direction.",
     outcomes: ["Identity-aware access workflow", "Web-based management interface", "Computer vision-assisted monitoring"],
     stack: ["Python", "OpenCV", "Django", "React"],
-  }
-
+  },
   {
     slug: "cynexsys-aerospace",
     title: "Cynexsys Aerospace",
