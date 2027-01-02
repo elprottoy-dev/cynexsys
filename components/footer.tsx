@@ -64,8 +64,9 @@ export function Footer() {
               </div>
 
               <p className="mt-6 max-w-md text-sm leading-7 text-[color:var(--muted)]">
-                Cynexsys IT builds AI systems, intelligent platforms, and future-ready software
-                that helps organizations operate, decide, and scale with clarity.
+                Cynexsys brings together two connected technology directions: Cynexsys IT for
+                software, applied intelligence, research and digital infrastructure; and Cynexsys
+                Aerospace for emerging UAV, embedded-systems and autonomous-engineering R&D.
               </p>
 
               <div className="mt-6 flex gap-4">
@@ -81,8 +82,8 @@ export function Footer() {
               </div>
 
               <div className="mt-6 text-sm text-[color:var(--muted)]">
-                <Link href="/" className="font-semibold hover:text-cyan-300">Powered by Cynexsys IT</Link>
-                <div className="mt-1">© {new Date().getFullYear()} Cynexsys IT</div>
+                <Link href="/" className="font-semibold hover:text-cyan-300">Powered by Cynexsys</Link>
+                <div className="mt-1">© {new Date().getFullYear()} Cynexsys | IT & Aerospace</div>
               </div>
             </div>
 
